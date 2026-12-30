@@ -1,0 +1,26 @@
+{
+  "title": "Sharp Weyl Derivative Bounds and Realizing Metrics for All High-Order Constant Q-Curvature Equations",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-30",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "For the constant positive Q-curvature equation of order 2N, N ≥ 3, we determine two orders of Weyl vanishing on smooth closed manifolds with invertible GJMS operator and strictly positive Green function. The minimum dimension offset n − 2N is 21 for N = 3, 20 for N = 4 or 5, 19 for 6 ≤ N ≤ 8, 18 for 9 ≤ N ≤ 17, and 17 for N ≥ 18. At every global maximum of height m, set μ = m<sup>−2/(n−2N)</sup>. For each admissible pair we determine the sharp index ℓ in {2, 4, 6} for which the order-b Weyl derivative is O(μ<sup>ℓ−b</sup>) for 0 ≤ b ≤ ℓ. The first possible nonzero derivative at a limiting maximum has order L equal to ℓ or ℓ + 1. In the second case all the bounds improve to little-oh, with no universal modulus. This occurs for the sixth-order equation in dimension 52. The two indices are determined by a dilation form and its restriction to leading metric terms invariant along an axis modulo gauge. Emptiness of the common zero set of the Weyl derivatives through order j forces compactness throughout the class exactly when j < L. For each pair a single smooth metric on the sphere realizes all the optimal rates simultaneously at every global maximum of a blowing-up sequence.",
+  "keywords": [
+    "Conformal geometry",
+    "GJMS operators",
+    "Q-curvature",
+    "Weyl tensor",
+    "Blow-up analysis",
+    "Compactness"
+  ]
+}
