@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-30",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For the constant positive Q-curvature equation of order 2N, N ≥ 3, we determine two orders of Weyl vanishing on smooth closed manifolds with invertible GJMS operator and strictly positive Green function. The minimum dimension offset n − 2N is 21 for N = 3, 20 for N = 4 or 5, 19 for 6 ≤ N ≤ 8, 18 for 9 ≤ N ≤ 17, and 17 for N ≥ 18. For maximum height m, set μ = m<sup>−2/(n−2N)</sup>. For each admissible pair we determine the sharp index ℓ in {2, 4, 6} for which the order-b Weyl derivative is O(μ<sup>ℓ−b</sup>) for 0 ≤ b ≤ ℓ at every global maximum and uniformly where u ≥ κm for any fixed 0 &lt; κ &lt; 1. The first possible nonzero derivative at a limiting maximum has order L equal to ℓ or ℓ + 1. In the second case all the bounds improve to little-oh, with no universal modulus. This occurs for the sixth-order equation in dimension 52. In the little-oh cases, real analytic metrics admit a gain of one power of μ, except at (N,n) = (18,53) where we obtain a half power. The two indices are determined by a dilation form and its restriction to leading metric terms invariant along an axis modulo gauge. Emptiness of the common zero set of the Weyl derivatives through order j forces compactness throughout the class exactly when j &lt; L. For each pair a single smooth metric on the sphere realizes all the optimal rates simultaneously at every global maximum of a blowing-up sequence. On every manifold admitting a metric in this class, every finite vanishing order s ≥ L can be realized at a prescribed point. We characterize the closure of the realizing metrics in C<sup>r,α</sup> for 1 ≤ r ≤ s + 1 and 0 &lt; α &lt; 1. At regularity ℓ + 2, invariance of the leading Weyl polynomial under translations in some nonzero direction and the nonpositivity of the minimized dilation form, together with lower vanishing, characterize the closure of the metrics admitting blow-up at that point. The approximations can preserve the complete metric jet through that order.",
+  "description": "For the constant positive Q-curvature equation of order 2N, N ≥ 3, we determine two orders of Weyl vanishing on smooth closed manifolds with invertible GJMS operator and strictly positive Green function. The minimum dimension offset n − 2N is 21 for N = 3, 20 for N = 4 or 5, 19 for 6 ≤ N ≤ 8, 18 for 9 ≤ N ≤ 17, and 17 for N ≥ 18. For maximum height m, set μ = m<sup>−2/(n−2N)</sup>. For each admissible pair we determine the sharp index ℓ in {2, 4, 6} for which the order-b Weyl derivative is O(μ<sup>ℓ−b</sup>) for 0 ≤ b ≤ ℓ at every global maximum and uniformly where u ≥ κm for any fixed 0 &lt; κ &lt; 1. The first possible nonzero derivative at a limiting maximum has order L equal to ℓ or ℓ + 1. In the second case all the bounds improve to little-oh, with no universal modulus. This occurs for the sixth-order equation in dimension 52. In the little-oh cases, real analytic metrics admit a gain of one power of μ, except at (N,n) = (18,53) where we obtain a half power. The two indices are determined by a dilation form and its restriction to leading metric terms invariant along an axis modulo gauge. Emptiness of the common zero set of the Weyl derivatives through order j forces compactness throughout the class exactly when j &lt; L. For each pair a single smooth metric on the sphere realizes all the optimal rates simultaneously at every global maximum of a blowing-up sequence. On every manifold admitting a metric in this class, every finite vanishing order s ≥ L can be realized at a prescribed point. We characterize the closure of the realizing metrics in C<sup>r,α</sup> for 1 ≤ r ≤ s + 1 and 0 &lt; α &lt; 1. At regularity ℓ + 2, invariance of the leading Weyl polynomial under translations in some nonzero direction and the nonpositivity of the minimized dilation form, together with lower vanishing, characterize the closure of the metrics admitting blow-up at that point. The approximations can preserve the complete metric jet through that order. The Stage-1 Lean 4 formalization covers finite beta sums, polynomial degree bounds and selected algebraic sign and jet calculations, with the geometric and analytic arguments remaining in the manuscript.",
   "keywords": [
     "Conformal geometry",
     "GJMS operators",
@@ -22,5 +22,24 @@
     "Weyl tensor",
     "Blow-up analysis",
     "Compactness"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25777417",
+      "scheme": "doi",
+      "relation": "isVersionOf"
+    },
+    {
+      "identifier": "10.5281/zenodo.25791884",
+      "scheme": "doi",
+      "relation": "isNewVersionOf"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/sharp-weyl-jet-hierarchy-all-high-order-gjms-q-curvature",
+      "scheme": "url",
+      "relation": "isSupplementedBy"
+    }
   ]
 }

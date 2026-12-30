@@ -3,7 +3,7 @@
 Qian Peng and Peiwei Wu  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Manuscript source](main.tex) · [Exact arithmetic](verify.py) · [Citation](CITATION.cff)
+[Zenodo concept DOI](https://doi.org/10.5281/zenodo.25777417) · [Manuscript](main.pdf) · [Manuscript source](main.tex) · [Exact arithmetic](verify.py) · [Citation](CITATION.cff)
 
 ## Result
 
@@ -23,7 +23,7 @@ On any manifold admitting a metric in this class, Theorem 1.3 realizes every fin
 
 At $D=\ell+2$, Theorem 1.4 characterizes the closure of metrics admitting blow-up at $o$. In addition to vanishing below order $\ell$, the degree-$\ell$ Weyl polynomial must be invariant under translations in some nonzero direction and the dilation form minimized over lower metric terms must be nonpositive. The approximations can preserve the entire metric jet through order $D$. When $L=\ell$ and the minimum is zero, such preservation precludes simultaneous sharp rates, since all odd derivatives below $\ell$ satisfy little-oh bounds at the approaching maxima. The criterion concerns approximation within the operator class and does not imply blow-up on the original metric.
 
-## December 30, 2026
+## How the sign tests work
 
 Section 6 derives all seven moments from one beta integral. It completes squares under the axial constraint, proves the signs for $n-2N\ge47$ by integral comparison and explains the sign reversal at $(N,n)=(3,52)$ using two rational thresholds. Section 9 uses quadratic metric coefficients to solve the dilation and all translation equations, including the scalar correction for a prescribed leading term.
 
@@ -39,12 +39,26 @@ OMP_NUM_THREADS=1 python3 -IB -W error verify.py
 
 The program checks the polynomial matrices, both quartic numerators, the projection equations, the angular integrals and the sixth-order example. It compares all seven cleared polynomials in $v,N^2$ and the two matrix constructions as rational functions of $N$ on every strip. Five direct ambient calculations check all seven moments. A successful run exits with status zero.
 
-This source distribution contains no compiled PDF. Check the distributed files with
+The compiled manuscript is included as `main.pdf`. Check the five files listed in the checksum manifest with
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
 ~~~
 
+## Partial Lean 4 formalization
+
+The companion archive for v1.1.1 is `Weyl-lean4-stage1-v111.tar.gz`. The library proves finite beta identities and polynomial degree bounds, the rational quartic signs for $h\ge47$, the reversal at $(N,n)=(3,52)$ and selected algebraic steps for jets. The strip certificates use Python. The geometric identifications, flux estimates and construction of solutions remain outside Lean. None of the 15 numbered results is formalized end to end.
+
+Place the archive next to this directory, then run these commands from the manuscript directory with a fresh destination.
+
+~~~sh
+mkdir ../weyl-stage1
+tar -xzf ../Weyl-lean4-stage1-v111.tar.gz -C ../weyl-stage1
+python3 -IB -W error ../weyl-stage1/verify_bundle.py --source .
+~~~
+
+This offline check compares the manuscript, arithmetic program, exported declarations and archived verification records. It does not repeat kernel checking. See `SCOPE.md` inside the archive for the hypotheses and remaining steps for each result.
+
 ## Author contributions and use of AI
 
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

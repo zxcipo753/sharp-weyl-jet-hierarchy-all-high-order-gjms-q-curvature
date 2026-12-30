@@ -2874,8 +2874,19 @@ the initial coordinate before taking powers changes the answer.
 The geometric reductions, flux estimates and construction of solutions
 are proved in the text.
 
+\section*{Formalization}
+The accompanying Lean 4 library proves the finite beta sum identity,
+degree bounds for the seven explicit sums and the quartic sign
+comparison for \(h\ge47\). A separate calculation proves the sign
+reversal at \((N,n)=(3,52)\). The library also proves algebraic steps
+in the jet and stationarity arguments under explicit hypotheses.
+The identification with geometric pairings, the analytic estimates
+and the construction of metrics remain outside the formalization.
+The strip certificates in Section~\ref{sec:cones} are checked in Python.
+None of the fifteen numbered results has a complete Lean proof.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \clearpage
 \begin{thebibliography}{99}
