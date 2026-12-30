@@ -2,7 +2,7 @@
 \usepackage[margin=1.02in,top=0.97in,bottom=1in,footskip=29pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
 \usepackage{microtype}
-\usepackage[hidelinks,unicode]{hyperref}
+\usepackage[hidelinks,unicode,hypertexnames=false]{hyperref}
 \hypersetup{
  pdftitle={Sharp Weyl Derivative Bounds and Realizing Metrics for All High-Order Constant Q-Curvature Equations},
  pdfauthor={Qian Peng and Peiwei Wu},
@@ -30,20 +30,31 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For the constant positive \(Q_{2N}\)-curvature equation, \(N\ge3\), we determine two
-orders of Weyl vanishing in the high-dimensional range specified below.
-On a fixed closed manifold with invertible GJMS operator and positive Green
-function, every global maximum of height \(m\) satisfies
+For the constant positive \(Q_{2N}\)-curvature equation with \(N\ge3\)
+and \(n-2N\ge h_0(N)\), we determine the sharp decay of the Weyl
+derivatives at global maxima and the first possible nonzero derivative
+at their limit. We assume that the manifold is smooth and closed,
+the GJMS operator is invertible and its Green function is positive
+off the diagonal. With \(m=\max u\) and \(\mu=m^{-2/(n-2N)}\),
+the bounds on each fixed superlevel set \(\{u\ge\kappa m\}\),
+\(0<\kappa<1\), are
 \(\lvert\nabla^b W\rvert=O(\mu^{\ell-b})\) for \(0\le b\le\ell\),
-where \(\mu=m^{-2/(n-2N)}\) and \(\ell\in\{2,4,6\}\).
-The lowest derivative that can remain nonzero at a limiting maximum has
-order \(L=\ell\) or \(\ell+1\). In the latter case all the estimates are
-little-oh, with no universal modulus. This occurs already for order six
-in dimension \(52\). We classify the pairs by a dilation form and its
-restriction to leading terms invariant along an axis modulo gauge.
-For each pair a single smooth metric on the sphere realizes all the
-optimal powers simultaneously and gives the sharp compactness criterion
-in terms of common zeros of the Weyl derivatives.
+where \(\ell\in\{2,4,6\}\). The first possible surviving order \(L\)
+is \(\ell\) or \(\ell+1\). In the latter case all the bounds are
+little-oh with no universal modulus on smooth metrics, already for
+order six in dimension \(52\). For real analytic metrics in these
+little-oh cases we gain a full power of \(\mu\), except at
+\((N,n)=(18,53)\) where we obtain a half power.
+The distinction between the two orders comes from restricting the leading
+metric term in the dilation form to be invariant along an axis modulo
+gauge. On every manifold admitting such a metric we realize every
+finite order \(s\ge L\) at any prescribed point and characterize the
+closure of the realizing metrics within this class in \(C^{r,\alpha}\)
+for \(1\le r\le s+1\) and \(0<\alpha<1\). In \(C^{\ell+2}\) a metric
+can be approximated by metrics admitting blow-up at a given point
+exactly when the lower Weyl derivatives vanish there, the
+order-\(\ell\) polynomial is invariant under translations in some
+nonzero direction and the minimized dilation form is nonpositive.
 \end{abstract}
 
 \section{Two orders of Weyl vanishing}\label{sec:1}
@@ -130,7 +141,10 @@ For every pair in this range the following statements hold.
 \end{equation}
 The constant may depend on \(g,N,c\). If \(\sigma<0\), the bounds
 improve to \(o(\mu^{\ell-b})\) as \(m\to\infty\), including for
-\(b=\ell\), uniformly over the choices of maximum on the fixed metric.
+\(b=\ell\), uniformly over all choices of maximum on the
+fixed metric. Both conclusions hold
+uniformly on \(\{u\ge\kappa m\}\) for each fixed \(0<\kappa<1\),
+with constants also allowed to depend on \(\kappa\).
 \item For integers \(j\ge0\) the implication
 \begin{equation}\label{eq:2}
  Z_j(g)=\varnothing\quad\Longrightarrow\quad
@@ -157,9 +171,10 @@ The realizing metric can itself be chosen to have constant positive
 \end{theorem}
 
 Emptiness of \(Z_j\) becomes a weaker hypothesis as \(j\) increases.
-The theorem determines the last sufficient index \(L-1\). It leaves
-open whether any particular metric with \(Z_{L-1}\ne\varnothing\)
-admits blow-up. No gain of a fixed positive power in \eqref{eq:1}
+The theorem determines the last sufficient index \(L-1\). For an
+individual metric, a point in \(Z_{L-1}\) need not be a possible
+limit of maxima. We give a further obstruction in
+Section~\ref{sec:8}. No gain of a fixed positive power in \eqref{eq:1}
 is possible, even for a single derivative. In the little-oh cases the
 last quantifier in the theorem rules out a universal vanishing modulus
 even with metric-dependent multiplicative constants.
@@ -190,51 +205,161 @@ Theorem~\ref{thm:main}. The sign calculation at \(52\) is given in
 Section~\ref{sec:witness}.
 \end{proof}
 
+The sharpness assertion also has a local form in the space of
+metrics. Let \(\mathcal G\) be the smooth metrics on \(M\) satisfying
+our two operator hypotheses. For \(o\in M\) and an integer \(s\ge L\),
+let \(\mathcal R_s(o)\subset\mathcal G\) consist of metrics with
+\(Z_s=\varnothing\) and exact Weyl vanishing order \(s\) at \(o\)
+admitting solutions with \(m_i\to\infty\) whose global maxima
+all converge to \(o\) and satisfy \eqref{eq:3} with \(L\) replaced
+by \(s\). Take \(\eta_i=1\) for \(s=\ell\) and \(\eta_i=e^{-i}\)
+for \(s>\ell\). Set \(Z_{-1}=M\). Sequences may start at any
+sufficiently large integer \(i_0\).
+
+\begin{theorem}[Prescribed point and order]\label{thm:closure}
+For every pair in the classification, every \(o\in M\), every
+integer \(s\ge L\), every integer \(1\le r\le s+1\) and \(0<\alpha<1\),
+\[
+ \overline{\mathcal R_s(o)}^{\,C^{r,\alpha}}\cap\mathcal G
+ =\{g\in\mathcal G:o\in Z_{r-2}(g)\}.
+\]
+The same identity holds for the \(C^r\) closure.
+The approximating metrics may be chosen to agree with \(g\)
+through order \(r\) at \(o\) and to have \(\nabla^s W\)
+nowhere zero. One can take \(\mu_i\asymp e^{-i^2}\) or, for
+\(s>\ell\), enforce the modulus assertion of
+Theorem~\ref{thm:main} by taking smaller scales. The solutions
+can have unique nondegenerate global maxima and satisfy
+\[
+ u_i^{p+1}dv_g\rightharpoonup V_c\,\delta_o,\qquad
+ \int_M u_i^{p+1}\,dv_g<V_c ,
+\]
+where \(g\) denotes the realizing metric and \(V_c\) is the volume
+of the round sphere scaled to \(Q_{2N}=c/a\).
+\end{theorem}
+
+In particular one may prescribe the point and order on every
+\(M\) with \(\mathcal G\ne\varnothing\), even in an arbitrarily
+small \(C^{1,\alpha}\) neighborhood of a given metric in \(\mathcal G\).
+For \(1\le r\le L+1\), a metric in \(\mathcal G\) lies in the
+\(C^{r,\alpha}\) closure of metrics in \(\mathcal G\) with noncompact
+solution set exactly when \(Z_{r-2}(g)\ne\varnothing\). Necessity follows by
+taking a convergent subsequence of limiting maxima and using
+Theorem~\ref{thm:main}. Sufficiency follows by taking \(s=L\).
+
+At regularity \(D=\ell+2\) one sees the entire order-\(\ell\)
+Weyl jet. Suppose \(o\in Z_{\ell-1}(g)\). In an orthonormal frame
+write
+\[
+ T_o(y)=\frac1{\ell!}\nabla^\ell W_g(o)[y,\ldots,y].
+\]
+Let \(A\) be the unique normal homogeneous metric coefficient
+of degree \(D\) with linearized Weyl tensor \(T_o\)
+(Section~\ref{sec:2}). For the dilation form of Section~\ref{sec:4}
+put
+\[
+ \mathfrak d(A)=
+ \min_{B\in\bigoplus_{j=2}^{D-1} J_j}\mathcal D(A+B).
+\]
+Proposition~\ref{prop:sign} gives positivity on the lower degrees,
+so the minimum is a continuous quadratic form. Orthogonal
+invariance makes it independent of the frame.
+
+\begin{theorem}[Closure at the critical jet]\label{thm:critical}
+For each pair in the classification let \(\mathcal N(o)\) consist
+of the metrics in \(\mathcal G\) admitting a sequence of solutions
+with \(m_i\to\infty\) and a choice of global maxima converging to \(o\). For the \(C^D\) topology and for every
+\(C^{D,\alpha}\) topology with \(0<\alpha<1\), the closures of
+\(\mathcal N(o)\) and \(\mathcal R_L(o)\) in \(\mathcal G\)
+coincide. They consist precisely of the metrics satisfying
+\begin{equation*}
+ o\in Z_{\ell-1}(g),\qquad
+ \partial_e T_o=0\ \text{for some unit }e,\qquad
+ \mathfrak d(A)\le0 .\tag{J}\label{eq:jets}
+\end{equation*}
+For \(\sigma<0\) this reduces to \(o\in Z_\ell(g)\).
+Under \eqref{eq:jets} the approximating metrics in \(\mathcal N(o)\)
+can always agree with \(g\) through degree \(D\) at \(o\).
+For \(\sigma>0\) such agreement in \(\mathcal R_L(o)\) is possible
+exactly when \(\mathfrak d(A)<0\). Indeed, if \(\mathfrak d(A)=0\),
+then along any sequence of global maxima tending to \(o\) with
+\(m\to\infty\) on a fixed metric with this jet, \eqref{eq:1}
+is little-oh for every odd \(b<\ell\).
+\end{theorem}
+
+Allowing \(o\) to vary gives the corresponding criterion for the
+closure of all metrics with noncompact solution set. Indeed the
+conditions in \eqref{eq:jets} are closed also for moving points,
+and \(M\) is compact.
+
+The absence of a modulus in Theorem~\ref{thm:main} depends on
+the regularity class. Near a limiting point, slow decay would
+produce accumulating simple zeros of a fixed system of \(n\)
+components of \(\nabla^{\ell-1}W\).
+
+\begin{corollary}[Real analytic metrics]\label{cor:analytic}
+Suppose \(\sigma<0\) and \(g\) is real analytic. For each fixed
+\(0<\kappa<1\), uniformly on \(\{u\ge\kappa m\}\),
+\[
+ |\nabla^b W|\le C\mu^{\ell+\nu-b}\quad (0\le b\le\ell),
+ \qquad \nu=\min(1,a-D).
+\]
+Here \(\nu=1\) except for \((N,n)=(18,53)\), where \(\nu=1/2\).
+It suffices that \(g\) be locally conformal to a real analytic
+metric near each point of \(Z_\ell(g)\).
+\end{corollary}
+
 \subsection{Background and the two tests}
 The Yamabe problem provides the classical precedents for both the
 Weyl vanishing argument and the construction of a noncompact family
 on a fixed sphere \cite{KMS,BM}. In that problem Gong, Li and Matos
-\cite[Theorem~1.1]{GLM} study the first nonzero derivative at a
-prescribed blow-up point in dimensions \(n\ge25\). Their transverse
-leading term and the use of two Weyl tensors motivate the construction
-in Section~\ref{sec:9}. For the fourth-order equation,
-Wu and Peng \cite{WP} study simultaneous rates at global maxima.
+\cite[Theorem~1.1]{GLM} realize every allowed finite order at a
+prescribed point on any manifold of positive Yamabe type in dimensions
+\(n\ge25\), with volumes below the round value. Their transverse
+leading term and use of two Weyl tensors motivate our construction.
+For the fourth-order equation, Wu and Peng \cite{WP} obtain
+simultaneous rates at global maxima and realizing metrics on the sphere.
 For general orders, the nowhere-vanishing Weyl hypothesis is one
 of the compactness criteria of Mazumdar and Premoselli
 \cite[Theorem~1.1]{MP} under their strong positivity assumption.
 Their analysis of the regular part at a first comparison radius
-\cite[Proposition~4.4]{MP} uses local growth control. We will derive
-the needed sign directly from global maximality, even if another
-peak lies near the comparison sphere.
+\cite[Proposition~4.4]{MP} uses local growth control. We derive
+the needed sign from the global height bound relative to the chosen
+peak, even if another peak lies near the comparison sphere.
 
 Gong, Kim and Wei construct sixth-order examples for \(n\ge27\)
 \cite[Theorem~1.4]{GKWlow} and give the general noncompactness
-range in \cite[Theorem~1]{GKWnon}. Their ambient approach
-\cite[Theorem~1.2 and Corollary~4.7]{GKWamb} studies positivity
-of the Pohozaev form through all degrees below \(a\) and locates
-the onset of indefiniteness. We use their ideas of a round metric
-Hessian and a reduction by angular harmonics. For our question one
+range on the sphere in \cite[Theorem~1]{GKWnon}. It coincides for
+\(N\ge3\) with our range \(h\ge h_0(N)\). Their Einstein Hessian
+formula \cite[Theorem~2]{GKWnon} and ambient approach
+\cite[Theorem~1.2 and Corollary~4.7]{GKWamb} lead to a test for
+positivity of the Pohozaev form through all degrees below \(a\)
+and locate the first dimension of failure. We use their ideas of a
+round metric Hessian and a reduction by angular harmonics. For our question one
 needs the first degree of failure in each dimension, then the sign
 after imposing a restriction on that degree alone. The angular transfer and moment recurrence below follow the framework of
 Gong, Kim and Wei~\cite[Lemma~4.3, Propositions~4.4 and~4.6, Appendix~B]{GKWamb}.
-The finite-difference operator and telescoping argument are those of
-\cite[Lemma~6.4 and Theorem~6.5]{GKWnon}. We rederive them and give degree
-bounds for an interpolation certificate. The sixth-order radial construction
+The telescoping method of \cite[Lemma~6.4 and Theorem~6.5]{GKWnon}
+leads here to a triangular recurrence after transferring the angular
+derivatives. We use it to compute the moments from a single beta integral.
+The sixth-order radial construction
 from dimension~$52$ was already observed in \cite[Remark~1.5(7)]{GKWlow}.
 Our fourth-order paper~\cite[\S\S4--8]{WP} uses first contact at a global
 maximum, truncation and transverse metric terms. Here we determine the first
 failing degree for each admissible pair of higher order, test axial invariance
 modulo gauge, and use translation and dilation to distinguish the power from
-the surviving jet. We include the proofs of these reductions and the existence
-estimates; none of the recent preprints is used as a premise.
+the surviving jet. We include the proofs of these reductions and
+the existence estimates. None of the recent preprints is used as
+a premise.
 
 To see the restriction, consider maxima \(x_i\to x_*\) at which the
 order-\(\ell\) jet survives. At distances \(O(\mu_i)\) from \(x_*\)
 the limiting polynomial is a translate of a homogeneous one. The
 translation equations then make its dilation form strictly positive,
 contrary to the local flux inequality. At larger distances Taylor's
-formula forces the leading Weyl polynomial to be constant along a
-line. Lower metric terms remain free. This gives a second minimization
+formula forces the leading Weyl polynomial to be invariant under
+translations in one direction. Lower metric terms remain free.
+This gives a second minimization
 problem in which the top metric term alone is independent of one
 coordinate modulo infinitesimal changes of coordinates and scale.
 
@@ -244,10 +369,15 @@ form. The first \(j\in\{1,2,3\}\) with \(P_{2,0,j}<0\) in
 show that the sign of \(-S_D\) in \eqref{eq:16} gives the sign of
 \(\sigma\), including the tests for the other angular components.
 Sections~\ref{sec:7} and~\ref{sec:8} prove the local inequality and
-the upper bounds. Finally we solve two equations per scale on a
-product of rectangles. This permits a prescribed leading term without
-a nondegeneracy assumption in all translation variables and produces
-one metric for the whole sequence.
+the upper bounds. In Section~\ref{sec:9} we solve the dilation
+and all translation equations by varying quadratic metric terms.
+This leaves the point, scale and leading term available for
+prescription. At the critical jet the leading term need not be
+transverse traceless. The scalar correction then contributes at
+leading order and recovers exactly the same form as in the upper
+bound. A local estimate for the change in the Green function
+allows the construction on a general manifold. A product of
+parameter boxes gives one metric for the entire sequence.
 
 \section{Geometric preliminaries and normal metric jets}\label{sec:2}
 
@@ -279,9 +409,10 @@ coefficient. The remainder is \(O(d_g^{1-2a})\) and the derivative of order \(j\
 kernel is \(O(d_g^{-2a-j})\) locally off the diagonal. These follow by freezing the
 principal symbol in the order \(-2N\) parametrix, the subsequent symbol starting at
 order \(-2N-1\). Smooth families here need only finitely many seminorms for any fixed
-estimate. In particular positivity of the inverse kernel is open near the sphere, using
-the leading term near the diagonal and continuity on its compact complement. On the
-sphere positivity follows also by stereographic covariance.
+estimate. In particular positivity of the inverse kernel is open in
+the smooth topology at every metric in \(\mathcal G\), using the
+leading term near the diagonal and continuity on its compact
+complement. On the sphere positivity follows by stereographic covariance.
 
 Set \(E=\dot H^N(\mathbb R^n)\) with squared norm \(\int w(-\Delta)^Nw\). The map
 \(w=U\bar w\) identifies it with the spherical energy space by covariance and density (a
@@ -291,7 +422,7 @@ point has zero \(H^N\) capacity). By the round eigenvalues the operator
 \]
 has kernel \(K\) spanned by \(ZU=(x\cdot\partial+a)U\) and \(\partial_j U\). On scalar harmonics of degree
 \(l\), the eigenvalue of \(P_{g_c}\) is
-\(\Gamma(v+l+N)/\Gamma(v+l-N)\); for the linearization subtract \(pc\). Thus the ratio of the spherical eigenvalue at degree
+\(\Gamma(v+l+N)/\Gamma(v+l-N)\). For the linearization subtract \(pc\). Thus the ratio of the spherical eigenvalue at degree
 one to that at zero is \(p\), and the eigenvalues are strictly increasing. On the energy
 orthogonal complement the inverse to the dual complement is bounded, including on the
 constant spherical mode.
@@ -341,8 +472,9 @@ compactness and the finite construction. Thus in these coordinates
 \begin{equation}\label{eq:4}
  g=\exp(\textstyle\sum_{d=2}^T H_d+O(|x|^{T+1})),\qquad H_d\in J_d .
 \end{equation}
-The remainder obeys differentiated Taylor estimates. Curvature derivatives through order
-\(d-2\) have top term the derivatives of \(W'[H_d]\) and products of lower coefficients
+The remainder obeys differentiated Taylor estimates. For each
+\(2\le d\le T\), the order-\((d-2)\) Weyl derivative at the center
+is \(\partial^{d-2} W'[H_d]\) plus products of lower coefficients
 of total degree \(d\), by rescaling. Changing back the conformal multiplier adds bounded
 linear combinations of lower Weyl derivatives, since the Weyl tensor is conformally
 covariant.
@@ -862,9 +994,11 @@ Unspecified entries vanish except by symmetry. Indeed traces of the data vanish.
 Weyl input each skew pair needs a free index. For the hook the contraction against three
 copies of \(y\) vanishes and parity requires one free transverse index. For \(E\) the
 extra possibilities are a transverse trace times \(Y\), \(y\odot Ey\) and \(yy\,Y\)
-times radial powers. Remove them by a full trace and the symmetrized derivatives of
-\(|y|^D Ey\) and \(|y|^{D-2} yY\), in that order. This accounts for the displayed two
-copies.
+times radial powers. First eliminate the \(yy\,Y\) term with the
+symmetrized derivative of \(|y|^{D-2}yY\), then the \(y\odot Ey\)
+term with that of \(|y|^D Ey\). A full trace removes the remaining
+transverse trace at the cost of changing \(H_{tt}\). This gives
+the two displayed copies.
 
 The three data modules are mutually inequivalent with scalar invariant endomorphisms, by
 the same contractions, skew symmetries and cyclic identity. A pairing
@@ -893,7 +1027,8 @@ with a TT tensor by pairing \(c_0\) directly. With \(V(u)\) the pairing is
 \[
  \langle c_0,V(u)\rangle-2M\langle b_0,u\rangle/D.
 \]
-For the scalar tests with \(2\le k\le D-2\) (here only \(k=2\)), \(D^2>\kappa/p_0\) and the pairing with \(S(f)\) is
+For the scalar tests with \(2\le k\le D-2\) (we retain only \(k=2\)
+here), \(D^2>\kappa/p_0\) and the pairing with \(S(f)\) is
 \begin{equation}\label{eq:18}
  \begin{aligned}
  &\langle c_0,S(f)\rangle-\frac{2B}{D}\langle b_0,df\rangle\\
@@ -989,113 +1124,174 @@ between types and for orthogonal transverse data by angular integration. For
 \(\sigma<0\) the scalar and both leading minors are strictly positive. This proves the
 third assertion once the signs are established.
 
-\section{An exact sign calculation for all orders}\label{sec:6}
+\section{The first loss of positivity}\label{sec:6}
 
-It remains to prove Proposition~\ref{prop:sign} on an unbounded
-set of pairs \((N,n)\). A direct expansion of \(b_N\) has length
-growing with \(N\). The key point is that the seven required moments
-admit a common calculation with bounded polynomial degrees. We give
-the reduction and the finite arithmetic checks in detail. All
-interpolation data are generated by the companion program \code{verify.py}.
+There are two simplifications. First, transfer the angular derivatives
+\emph{before} taking moments. All seven moments then follow from one
+beta recurrence. Second, retain the lower coefficients while varying the
+order. A sum of positive forms is positive, and a sum of forms negative
+on the \emph{same vector} is negative there. Minimizing separately at
+each order would obscure both facts.
 
-\subsection{Differentiating one resolvent}
+We prove Proposition~\ref{prop:sign} below. For \(h\ge47\) a comparison
+of three integrals suffices. For \(17\le h\le46\) the proof uses computer-assisted
+comparisons of rational matrices. We specify the sums of squares
+and the ranges of all indices. Section~\ref{sec:10} describes independent checks.
 
-Work in angular degree two, \(\zeta=-z\). Define polynomials \(q_j\) by \(q_j(A)1=X^j\),
-that is, \(q_0=1,\ u_j q_{j+1}=(x-e_j)q_j-d_jq_{j-1}\) with \eqref{eq:12}. Before
-conjugation the base vector is \((1-\zeta)^{-2}\). The solution of the first variation
-equation of Section~\ref{sec:3} applied to this vector is
+\subsection{A single beta recurrence}
+
+Put \(\lambda_i=i(i+n-1)\), \(\delta_i=(v-i)^2-N^2\) and
+\(\Delta_k=\prod_{i=1}^k\delta_i\), with empty products equal to one.
+For \(2\le k<a\) write
 \[
- (C-\zeta)^{-2}.
+ T_k=\frac{\langle\Phi_0^k,b_N(A_k)\Phi_0^k\rangle_{w_k}}
+                {\|\Phi_0^k\|_{w_k}^2}.
 \]
-Indeed \(dC/d\rho=-A_0^{-2}\), and direct substitution with \(x=A_2\) verifies the
-equation and initial value. Thus the extension of the \(j\)-th profile is obtained by
-applying \(q_j(A_2)\). For the polarized entry \((0,j)\), divide
-the \(H\) of \eqref{eq:9} by the squared norm of the base vector
-and denote the result by \(H_j\). Pair the extensions by symmetry
-and use \(H=-A_0^2\Theta'\). Each derivative in \(\rho\) of the
-base extension contributes \(2A_0^{-2}(C-\zeta)^{-3}\).
-Equation \eqref{eq:7} yields
+These are positive by the angular transfer in Section~\ref{sec:4} and
+\eqref{eq:6}. We claim that, starting with \(R_0=0\),
 \begin{equation}\label{eq:19}
- \begin{aligned}
- H_j(0)&=\frac{v-1}{2v-1}\frac{(v+2)_j}{(v-j-2)_j}
- \left(1+\frac{v+2+j}{v-3-j}\right),\\
- \frac{dH_j}{du}&=\frac{32(v-2)_4}{C(2v)_4}
- \mathbb E\big[(C-\zeta)^{-3}q_j(A_2)(C-\zeta)^{-3}\big].
+\begin{aligned}
+ \delta_i R_i&=1-(i-1)(v-i)R_{i-1}\qquad (1\le i\le k),\\
+ T_k&=\frac{k}{2(2k+1)}+\frac{k^2 v(2v-1)}{4(3/2)_k}\,S_k^*,\\
+ S_k^*&=\sum_{i=1}^k(-1)^{k-i}\binom{k-1}{i-1}
+ (v-k)_{k-i}(v-i+\tfrac12)_{i-1}R_i .
 \end{aligned}
 \end{equation}
-Here \(\mathbb E\) has probability weight proportional to \((1-\zeta^2)^{v+1}\). The
-constant follows from the ratio of the unweighted and base-vector-weighted integrals,
-\(16(v-2)_4/(2v)_4\). For the initial value use \(A1=2(v-1)(1+X)\).
+In particular all spectral divisors are positive, since
+\(\delta_i=(a-i)(v+N-i)\).
 
-All identities here may first be read at large \(v\) for fixed \(N\) and then continued
-rationally. In fact at fixed order the original pairings are rational by
-\eqref{eq:7}--\eqref{eq:12} and the beta moment ratio, with no pole in the strict range.
-In particular \((C-\zeta)^{-b}\) denotes a formal expansion at
-\(u=0\) in these integrations. We do not integrate across a moving
-pole at \(C<1\).
+\begin{proof}
+Use \(\zeta=-z\) and the variables \(C,u\) of Section~\ref{sec:3}.
+The extension of \(\Phi_0^k=(1-\zeta)^{-k}\) in the first variation
+equation is \((C-\zeta)^{-k}\). Indeed in \(C\) the equation is
+\[
+ ((1-C^2)\partial_C^2+(n-2)C\partial_C+A_k)\psi=0,
+\]
+and the two derivative terms cancel the action of \(A_k\).
+Let \(H^{[k]}\) be the pairing of \(H\) in \eqref{eq:9} on this
+profile, divided by its squared norm. In the polarized version of
+\eqref{eq:7} the square of the derivative is the inner product of
+the two differentiated extensions. The transfer is justified through
+the needed orders by the cutoff estimates of Section~\ref{sec:4}.
+Set \(b=v+k,\ p_*=2k+2\) and
+\[
+ J(C)=\int_{-1}^1(1-\zeta^2)^{b-1}(C-\zeta)^{-p_*}\,d\zeta,
+ \qquad F(u)=\frac{J(C)}{C J(1)}.
+\]
+We need only derivatives at \(C=1\), taken from \(C>1\).
+In particular there is no integration across a moving pole.
+Through order \(N-2\) the most singular integrand at that endpoint
+has exponent \(v-k-N-1>-1\). One may also do the integrations by
+parts first for large \(v\) at fixed \(N\) and continue the resulting
+beta ratios, which are rational and regular in the strict range.
 
-Write \(R_b=(C-\zeta)^{-b}\). Direct differentiation gives
+By \eqref{eq:7}, \(dC/d\rho=-A_0^{-2}\) and \(du/d\rho=2C/A_0^2\),
 \[
- A_2 R_b=b(b+1)(C^2-1)R_{b+2}+b(2v+2-2b)C R_{b+1}
- +(b-2)(b-2v-1)R_b.
+ H^{[k]}(0)=\frac{k(v-1)}{2(v-k-1)},\qquad
+ \frac{dH^{[k]}}{du}
+ =\frac{k^2(2v-1)(v-1)}{4(v-k-1)(v-k-2)} F(u).
 \]
-Hence \code{coeffs} computes \(q_j(A_2)R_3=\sum F_{lb}(C^2-1)^l C^b R_{3+2l+b}\) with
-\(l+b\le j\). A common denominator for \(F_{lb}\) up to numerical factors is
-\((v-j)_j\), and after clearing it the degree in \(v\) is at most \(j\), by induction.
+For the first identity use \(A_k\Phi_0^k=k(v-1)(1+X)\Phi_0^k\).
+For the second, the squared derivative contributes \(k^2/(2C)\)
+in the \(u\) variable. The remaining factor at zero is
+\[
+ \frac{J(1)}{\|\Phi_0^k\|_{w_k}^2}
+ =\frac{\mathrm B(v+k,v-k-2)}{4\,\mathrm B(v+k,v-k)}
+ =\frac{(2v-1)(2v-2)}{4(v-k-1)(v-k-2)} .
+\]
 
-For \(I=\mathbb E R_1\), integration of the derivative of \((1-\zeta^2)^{v+2}/(C-\zeta)\) gives
+Integrating the derivative in \(\zeta\) of
+\((1-\zeta^2)^b(C-\zeta)^{-p_*-1}\) gives
 \[
- u I_u-(v+1)I=-(v+3/2)/C,\qquad
- [u^i]I=\frac{(v+3/2)(1/2)_i}{i!(v+1-i)} .
+ (1-C^2)J''+2(b-p_*-1)CJ'+p_*(2b-p_*-1)J=0 .
 \]
-Fix the coefficient to be extracted and take \(v\) large. Set
-\(M=5+2l+b\). To evaluate \eqref{eq:19}, write
+Substituting \(J=CJ(1)F\) gives \(F(0)=1\) and, for
+\(f_r=[u^r]F\), \(0\le r<N-2\),
 \[
- \mathbb E R_{M+1}=\frac{(-\partial_C)^M I}{M!}
- =\sum_{h'=0}^{\lfloor M/2\rfloor}
- \frac{(-1)^{h'}(2C)^{M-2h'}}{h'!(M-2h')!}\,
- I^{(M-h')}(u).
+ (r+1)(r+k+3-v)f_{r+1}=(r+2-v)(r+k+3/2)f_r .
 \]
-Here \(h'\) counts the second derivatives of \(1-C^2\), and the
-derivatives of \(I\) on the right are in \(u\). Multiplication by
-\(C^{b-1}\) leaves \(C^{2r}\), where \(r=2+l+b-h'\).
-Expand \((1-u)^r\) with index \(i\). For each term set
-\[
- A'=l+i,\quad B'=r-i,\quad
- Z=F_{lb}\frac{(-1)^{l+h'+i}2^{M-2h'}\binom ri}{h'!(M-2h')!}.
-\]
-By \eqref{eq:10} and \eqref{eq:19} the moment is
-\[
- \begin{gathered}
- m_j=H_j(0)+\sum_{k=1}^{N-1}\frac{w_k\,Q_j(k)}{(k+2-v)_{j+2}},
- \qquad w_k=\frac{(1-N)_k(1+N)_k}{(2-v)_k(1+v)_k},
-\end{gathered}
-\]
-where
+This one first-order recurrence accounts for the degree cancellation in
+the moment calculation.
+
+Write \(\omega_r=(1-N)_r(1+N)_r/((2-v)_r(1+v)_r)\).
+Integrate the series once and apply \eqref{eq:10}. The result is
 \begin{equation}\label{eq:20}
- Q_j(k)=\frac{16(2v+3)(v-2)_4}{(2v)_4(v-1)}
- \sum Z\,
- \frac{(k-A')_{A'}(k+1/2)_{2+B'}(k+2-v)_{j+2}(v-1-k)}
- {(2k+1)(v-1-k-B')}.
+ T_k=\frac{k}{2(2k+1)}
+   +\frac{k^2(2v-1)(v-k)_{k-1}}{4(3/2)_k}
+    \sum_{r=0}^{N-1}\omega_r
+     \frac{(r+3/2)_{k-1}}{\prod_{i=2}^{k+1}(v-r-i)} .
 \end{equation}
-Indeed the underlying \(I\)-coefficient is indexed by \(k+2+B'\) and the derivative
-factorial ratio after dividing by \(k\) supplies \((k-A')_{A'}\). When \(1\le k\le A'\)
-this term is zero.
+Indeed for \(r\ge1\) use
+\((2-v)_{r-1}/(k+3-v)_{r-1}=(2-v)_{k+1}/(r+1-v)_{k+1}\).
+The factor \(r+1-v\) cancels, as does
+\((3/2)_r\) against the extended half-integral product.
+The added \(r=0\) term including the prefactor is
+\(k^2(2v-1)/(2(2k+1)(v-k-1))\). Subtracting it from
+\(H^{[k]}(0)\) gives exactly the constant displayed.
 
-The factor \(2k+1\) cancels against the first half-integral factor.
-If \(B'=0\), the other denominator cancels against \(v-1-k\).
-For \(1\le B'\le j+2\) its negative occurs in \((k+2-v)_{j+2}\). Thus \(\deg_k Q_j\le
-3j+5\) since \(A'+B'\le2+2j\). After clearing \(U_j=(2v)_4(v-1)(v-j)_j\), its
-\(v\)-degree is at most \(2j+7\).
+For the telescoping step, in the spirit of
+\cite[Lemma~6.4 and Theorem~6.5]{GKWnon}, set
+\(B_i(r)=\prod_{t=2}^{i+1}(v-r-t)\), \(B_0=1\).
+The ratio of consecutive \(\omega_r\)'s gives
+\[
+ \frac{\omega_r(r+v)}{B_{i-1}(r)}
+ -\frac{\omega_{r+1}(r+1+v)}{B_{i-1}(r+1)}
+ =\omega_r\left(\frac{\delta_i}{B_i(r)}
+                   +\frac{i-1}{B_{i-1}(r)}\right).
+\]
+The left side sums to \(v/B_{i-1}(0)\) since \(\omega_N=0\).
+Since \(B_{i-1}(0)=(v-i)B_{i-2}(0)\) for \(i\ge2\), the numbers
+\[
+ R_i=\frac{B_{i-1}(0)}{v}\sum_{r=0}^{N-1}\frac{\omega_r}{B_i(r)}
+\]
+satisfy the recurrence in \eqref{eq:19}, with the second term absent
+at \(i=1\). Here \(B_i(r)>0\) for \(r<N\), and even
+\(B_{i-1}(N)>0\), since \(v>N+k\). Finally
+\[
+ (r+3/2)_{k-1}=\sum_{i=1}^k(-1)^{k-i}\binom{k-1}{i-1}
+ (v-i+\tfrac12)_{i-1}\frac{B_k(r)}{B_i(r)} .
+\]
+Indeed put \(t=v-r-k-1\). The quotient is \((t)_{k-i}\), and
+\((r+3/2)_{k-1}=(-1)^{k-1}(t+3/2-v)_{k-1}\).
+Expand the latter by the binomial formula for rising factorials.
+Substitution proves the claim.
+\end{proof}
 
-For \(0\le j\le6\) the stronger bound \(\deg_k Q_j\le j+1\) is an exact polynomial check
-in \code{derive} by forward differences at \(1,\ldots,3j+6\) for \(v=40,\ldots,80\).
-Indeed the first \(j+2\) values in \(k\) specify a polynomial of
-degree at most \(j+1\). Agreement at all \(3j+6\) nodes proves
-equality at each sampled \(v\). The cleared coefficients in \(v\)
-have degree at most \(19\), so the \(41\) values suffice.
+\subsection{Recovering all seven moments}
 
-\subsection{Telescoping the order dependence}
+For a polynomial \(f\), let \(\mathfrak L_k(f)\) pair
+\(f(A_k)b_N(A_k)\) on \(\Phi_0^k\), now divided by
+\(\|\Phi_0^2\|_{w_2}^2\). In degrees \(l-k\) with \(k\le l<a\),
+\[
+ p_{k,l}(x)=\prod_{r=k}^{l-1}(x-\lambda_r),\qquad
+ \mathfrak L_k(p_{k,l})=(k)_{l-k}^2
+ \frac{(v+2)_{l-2}}{(v-l)_{l-2}} T_l .
+\]
+Indeed \(\partial_z\Phi_0^k=-k\Phi_0^{k+1}\). Transfer one derivative
+at a time and use the ratio of the beta norms. Multiplication by
+\(x\) in this basis is just \(x p_{k,l}=p_{k,l+1}+\lambda_l p_{k,l}\).
+
+Put \(U_{k,i}=(k)_i(v-i)_i\). With \(d_i,e_i,u_i\) from
+\eqref{eq:12}, take \(q_{k,0}=1\) and
+\[
+ q_{k,i+1}=(x-e_i)q_{k,i}-d_i u_{i-1}q_{k,i-1}
+\]
+with the last term omitted at zero. Then
+\(q_{k,i}(A_k)\Phi_0^k=U_{k,i}\Phi_i^k\). In particular
+\(m_j=\mathfrak L_2(q_{2,j})/U_{2,j}\). This computes the moments directly from
+\eqref{eq:19}.
+
+It also explains the summand degree in the angular-degree-two
+calculation. After removing \(\omega_r\) in \eqref{eq:20}, put all
+terms for \(m_j\) over \(B_{j+2}(r)\). The contribution of \(T_l\)
+has numerator proportional to
+\[
+ (r+3/2)_{l-1}\prod_{i=l+2}^{j+3}(v-r-i).
+\]
+Its degree in \(r\) is at most \((l-1)+(j+2-l)=j+1\).
+This works for each index separately, since angular transfer
+commutes with every coefficient of the spectral polynomial in
+\eqref{eq:9}.
 
 \begin{lemma}[Bounded degree of the moments]\label{lem:moments}
 For \(0\le j\le6\) the cleared moment in~\eqref{eq:21} is a polynomial
@@ -1103,162 +1299,417 @@ in \(v,N^2\) of degree at most \(j+2\) in \(N^2\) and total degree
 at most \(4j+12\) in \(v,N\).
 \end{lemma}
 \begin{proof}
-On polynomials of degree at most \(j+1\) the map (cf.~\cite[Lemma~6.4 and Theorem~6.5]{GKWnon})
-\[
- T_X f=((k+1)^2-X)f(k+1)-(k+v)(k-v+j+3)f(k)
-\]
-preserves the space, since the possible degree \(r+1\) term on \(k^r\) has coefficient
-\(r-j-1\). Its determinant equals
-\(D_j(v,N)=\prod_{i=1}^{j+2}((v-i)^2-N^2)\) at \(X=N^2\). Indeed at \(X=(v-i)^2\) the
-polynomial
-\((k+v-i+1)_{i-1}(k-v+i+1)_{j+2-i}\) is in the kernel, by cancellation of successive
-factors. Translation has determinant one, proving the leading coefficient.
+By \eqref{eq:19}, \(\Delta_k T_k\) is polynomial in \(v,N^2\)
+of degree at most \(k\) in \(N^2\). Its total degree is at most
+\(2k\). To see the cancellation without expanding, let \(v=tN\)
+for any fixed integer \(t\ge3\) and let \(N\) tend to infinity through integers.
+In \eqref{eq:20} consecutive weights have ratio
+\((N^2-(r+1)^2)/((v-r-2)(v+r+1))\), uniformly bounded by a
+constant less than one for large \(N\). The prefactor is \(O_k(v^k)\)
+and \(B_k(r)\) is bounded below by a fixed multiple of \(v^k\).
+Summing a geometric sequence times \((1+r)^{k-1}\) gives \(T_k=O_k(1)\).
+If the total degree exceeded \(2k\), the leading homogeneous part
+would vanish on infinitely many distinct rays, a contradiction.
 
-Solve \(T_{N^2}f=Q_j\) and put \(g(k)=(k+v)f(k)/(k+2-v)_{j+1}\). Using
-\[
- \frac{w_{k+1}}{w_k}=
- \frac{(k+1)^2-N^2}{(k+2-v)(k+1+v)}
-\]
-shows that the \(k\)-th summand equals \(w_{k+1}g(k+1)-w_k g(k)\) for \(0\le k<N\). At
-\(N\), \(w_N=0\) and \(g(N)\) is finite. Subtracting the artificial term at zero gives
-\[
- m_j=H_j(0)-Q_j(0)/(2-v)_{j+2}-g(0).
-\]
-This proves that
+In the \(p_{2,l}\) basis the coefficient of \(p_{2,l}\) in \(q_{2,j}\)
+has degree at most \(j+2-l\) in \(v\), by the two recurrences.
+Consequently \((v-j)_j(v-j-2)_j\Delta_{j+2}m_j\) is polynomial
+of total degree at most \(4j+4\) and degree at most \(j+2\) in \(N^2\).
+In particular this proves the stated bounds for
 \begin{equation}\label{eq:21}
- V_j D_j m_j,\qquad V_j=(2v-1)U_j(v-j-3)_{j+2},
+ V_j D_j m_j,\qquad D_j=\Delta_{j+2},\qquad
+ V_j=(2v-1)(2v)_4(v-1)(v-j)_j(v-j-3)_{j+2}.
 \end{equation}
-is a polynomial of degree at most \(j+2\) in \(N^2\), of total degree at most \(4j+12\) in
-\(v,N\). Indeed the adjugate has total degree at most \(2(j+1)\), \(U_jQ_j\) has degree
-in \(v\) at most \(2j+7\) coefficientwise, and clearing \(g(0)\) adds at most three
-degrees besides these (the factor \(v\), \(2v-1\) and the leftover linear factor). The
-other two terms satisfy the same bound directly. No displayed denominator vanishes for
-\(v>N+j+2\). Hence interpolation at \(N=1,\ldots,j+3\) and \(v=40,\ldots,80\) recovers
-\eqref{eq:21} identically. The computation \code{derive} forms the original finite sum
-at those nodes, interpolates first in \(N^2\), then in \(v\), and checks the
-vanishing of coefficients exceeding the total degree bound. The
-auxiliary orders \(N=1,2\) here are values of the finite sum, which
-is defined also at these orders (the sum is empty at \(N=1\)).
+The extra factor is \((2v-1)(2v)_4(v-1)(v-j-3)(v-2)\), of degree eight. All divisors are positive for
+\(v>N+j+2\) in the stated order range.
 \end{proof}
 
-\subsection{Signs on strips and on the remaining quadrant}
+\subsection{The constrained square completion}\label{sec:squares}
 
-\begin{proof}[Completion of the proof of Proposition~\ref{prop:sign}]
-For each offset \(17\le h\le46\), \code{strip} works over \(\mathbb Q(N)\), putting
-\(n=2N+h\). It checks all leading pivots through the degree in Section~\ref{sec:1} in
-all three angular families, including all angular degrees \(k\ge2\) with \(k+s\le D\).
-It verifies exactly one negative pivot type, as specified in Section~\ref{sec:5}, and
-strict sign of \eqref{eq:16} opposite to the signed integer. In the exceptional
-intervals it also proves the three strict inequalities from
-\eqref{eq:17}--\eqref{eq:18}.
-
-Each order interval is covered by testing numerator and denominator signs separately. A
-translated polynomial with positive constant and nonnegative coefficients proves a ray.
-On \([l,r]\) one may instead check \((1+t)^m P(l+(r-l)t/(1+t))\), \(m=\deg P\),
-including \(P(r)>0\) when using the right endpoint. The leading coefficient here is
-\(P(r)\). The implementation checks nonnegativity of the coefficients and strict
-positivity at both endpoints. Subdivision is only over integer arguments.
-
-The rational-function implementation uses exact divisions for every cancellation. The
-original moment denominators are nonzero by \(D<a\), as are
-the divisors in the angular recurrences. Possible poles from elimination
-are excluded by the preceding strict pivot signs. In particular, forming
-a larger block for the whole strip does not introduce a division by
-any later pivot in an earlier one. The program checks \(1\,245\)
-pivot signs across the intervals.
-
-For \(h\ge47\), all blocks through degree four are singletons except \(k=2,s=0\). The
-singletons are positive by \eqref{eq:6}. Denote the exceptional block by
-\(\left(\begin{smallmatrix}b&c_1\\c_1&d\end{smallmatrix}\right)\) and let
-\(e_4=P_{4,0,0}\). Since \(w_1/w_0=2/((n+3)(n+6))\) at \(D=4\), both required negative
-signs follow from
+Write \(m_0=D/2-1\) and \(T=P_{2,0,m_0}\) in the rest of the
+sign argument. Within any block with positive lower part \(A\),
 \[
- (c_1^2-bd)(n+3)(n+6)-2 b e_4>0.
+ \begin{pmatrix}z\\ t\end{pmatrix}^{\!t}\begin{pmatrix}A&b\\ b^t&c_0\end{pmatrix}\begin{pmatrix}z\\ t\end{pmatrix}
+ =(z+A^{-1}bt)^t A(z+A^{-1}bt)+(c_0-b^t A^{-1}b)t^2 .
 \]
-Put \(L_0=(v-1)V_2D_2\), of degree \(21\).
-For \(j\le2\), \(V_jD_j\) divides \(V_2D_2\), and each moment
-cleared by \(V_2D_2\) has degree at most \(20\).
-The extra factor \(v-1\) accounts for \(u_0=2(v-1)\) in recovering
-\(B_{11}\). This recurrence introduces at most one linear numerator,
-and the two angular transfers for \(k=4\) introduce at most two.
-Thus the entries cleared by \(L_0\) have degree at most \(23\).
-Multiplying the displayed inequality by \(L_0^2\) gives a polynomial
-of total degree at most \(2\cdot23+2=48\).
+Thus once the blocks other than \((2,0)\) are positive and the
+lower part in \((2,0)\) is positive, only \(T\) can be negative.
+Identifying the last coordinates in the transverse Weyl blocks
+after weighting by \(w_i\) leaves the single cost \(S_D\) of
+\eqref{eq:16}. In particular \(S_D<0\) already implies \(T<0\).
 
-With \(N=3+X,\ h=47+Y\), \code{tail} uses the \(49\) values
-\(Y=0,\ldots,48\) over the polynomial ring in \(X\). It verifies
-nonnegative coefficients in \(X^i\binom Yj\) and a positive constant.
-Forward differences at \(Y=0\) are exactly the coefficients of
-\(\binom{Y}{j}\). Since both \(X\) and \(Y\) are nonnegative integers,
-this proves positivity on the entire quadrant. All tests have \(2D<h\).
-\end{proof}
-
-\clearpage
-\subsection{The sixth-order sign reversal}\label{sec:witness}
-
-For \((N,n)=(3,52)\), write the unrestricted tensor block of angular
-degree two in the units of \eqref{eq:14} as
-\(\left(\begin{smallmatrix}b&c_1\\c_1&d\end{smallmatrix}\right)\).
-The moments give
+Suppose \(T<0<S_D\). We give a convenient sufficient condition for the
+remaining two types, using the table in Section~\ref{sec:5}. Put
 \[
- b=\frac{13810}{6237},\qquad c_1=\frac{1099909}{259875},
- \qquad P_{4,0,0}=\frac{3142672}{197505}.
+ j=m_0-1,\quad V=P_{3,1,j},\quad Z=P_{2,2,j},\quad
+ H=\frac{n+4}{4(n+2)}
+   \left(\frac{eD}{(j+3)(n-2j-2)}\right)^2 V .
 \]
-The quartic radial term can lower the dilation form, since
+It suffices that
+\begin{equation*}
+ H>-2T,\qquad Z\ge (D^2/4)V. \tag{S}\label{eq:sufficient}
+\end{equation*}
+Indeed the hook has cost a positive multiple of \(T+H\). For the
+symmetric pair denote the three linear forms in the table by
+\(x,y,z\) after removing the multipliers \(1,-e,f_*\). Their slopes give
 \[
- P_{2,0,1}=d-c_1^2/b=-\frac{250823416051}{25570725468750}.
+ x=(1+r)y-rz,\qquad r=2/(n(n-3)).
 \]
-For a transverse Weyl tensor the quartic term independent of the
-axis is \(|y|^2\Phi(W)(y)\). On the unit sphere its multiplier
-is \(1-t^2\). Its squared projection weights relative to the
-quadratic angular norm are
-\[
- w_0=\frac{(n+3)^2}{(n+4)^2},\qquad
- w_1=\frac{2(n+3)}{(n+4)^2(n+6)} .
-\]
-Even after optimizing over all lower terms the cost becomes
-\[
- S_4=w_0 P_{2,0,1}+w_1 P_{4,0,0}
-     =\frac{46996323439}{291599254800000}>0.
-\]
-Dividing by the squared mean gives the equivalent value
-\[
- \frac{S_4}{w_0}=P_{2,0,1}+\frac{2P_{4,0,0}}{55\cdot58}
-  =\frac{46996323439}{281277980156250}.
-\]
-The other tests in Section~\ref{sec:5} give
+The forms \(y,z\) are independent. Multiply the cost by the first
+squared norm and write it as \(Tx^2+B y^2+C z^2\).
+By \eqref{eq:15} and the table,
 \[
  \begin{aligned}
-  \mathfrak h&=\frac{3252037530411332}{11519611823671875},\\[2pt]
-  \mathfrak m_{11}&=\frac{46742149961985546536}{333616186707697265625},\\[2pt]
-  \det\mathfrak m&=
-  \frac{4638506894983211378253032357725184}
-       {943210082502071738375701904296875}.
+ \frac{(1+r)^2 H}{B}&=\frac{2(n-2)(n-1)}{3n(n-3)}<1,\\
+ \frac{C}{r^2 H}&=\frac{6 Z}{D^2 V}
+ \frac{n(n-3)(n+2)(n+D)^2}{(n-D)^2(n-1)(n+1)(n+4)}>1 .
  \end{aligned}
 \]
-All three numbers are positive. These lower bounds also cover
-curvature tensors with axial indices and all scalar and vector
-corrections. Thus the constrained quadratic form is positive
-definite although the unrestricted last pivot is negative.
-This is the sign change responsible for \(L=3\) in
-Corollary~\ref{cor:six}.
+For the second inequality use \eqref{eq:sufficient} and
+\(\frac32\frac{n-3}{n}\frac{n+2}{n+4}>1\) for \(n\ge27\).
+After subtracting \((B-(1+r)^2H)y^2+(C-r^2H)z^2\) we are left with
+\[
+ (T+H/2)x^2+\tfrac H2\big((1+r)y+rz\big)^2 .
+\]
+This proves strict positivity even with all lower terms free.
+
+For \(D=4\), \eqref{eq:sufficient} follows from \(T<0<S_4\) alone.
+In fact put
+\[
+ A=\mathfrak L_2(1),\quad B=\mathfrak L_2(p_{2,3}),\quad
+ C=\mathfrak L_2(p_{2,4}),\quad E=P_{4,0,0}=C/9 .
+\]
+All three moments here are positive. Since
+\(V=\mathfrak L_2(x(x-\lambda_2))=C+\lambda_3 B\) and
+\(Z=4\mathfrak L_2(x(x+n-2))\), we have \(V>9E\) and \(Z>4V\).
+For the second comparison use
+\(Z-4V=4(n-2+\lambda_2)(B+\lambda_2 A)\).
+The weight ratio \(w_1/w_0=2/((n+3)(n+6))\) now gives
+\[
+ H>\frac{4(n+4) E}{(n-2)^2(n+2)}
+   >\frac{4E}{(n+3)(n+6)}>-2T .
+\]
+
+\subsection{The unbounded quadrant by integral comparison}\label{sec:quadrant}
+
+Continue with \(D=4\). All other blocks are singletons, positive by
+\eqref{eq:6}. Since \(\lambda_2-e_0=\lambda_3-\lambda_2=n+4\) at
+\(k=2\), the determinant of \(M^{2,0}\) times \((n-2)^2\) equals
+\[
+ 8AC-((n+4)A-3B)^2 .
+\]
+Indeed the first column is \((2A,3((n+4)A+B)/(n-2))^t\) and the
+last diagonal entry is \(4((n+4)^2A+3(n+4)B+C)/(n-2)^2\).
+Thus the signs of \(T,S_4\) are respectively the signs of
+\begin{equation*}
+ 8-\chi,\quad 8+\varepsilon_n-\chi,\qquad
+ \chi=\frac{((n+4)A-3B)^2}{AC},\quad
+ \varepsilon_n=\frac{4(n-2)^2}{9(n+3)(n+6)} .\tag{Q}\label{eq:quartic}
+\end{equation*}
+
+Suppose \(a\ge47/2\). We compare the numerators of \(T_2,T_3,T_4\).
+For each such \(k\) put \(t_k=v-k/2,\ z_k=N^2/t_k^2\) and
+\(I_k(z)=\int_0^1(1-zy^2)^k\,dy\). The following short expansions
+follow from \eqref{eq:19}. In each row use \(t=t_k,z=z_k\) and set
+\(J_k=2\Delta_k T_k/(k t^{2k})\). Then
+\[
+\begin{aligned}
+ J_2-I_2(z)&=-\frac{1+z}{3t^2}+\frac{2}{15t^4},\\
+ J_3-I_3(z)&=\frac{-7/4-z/2+13z^2/20}{t^2}
+             +\frac{87/80-13z/16}{t^4}+\frac{369}{2240t^6},\\
+ J_4-I_4(z)&=\frac{-14/3+2z/3+2z^2-22z^3/21}{t^2}
+              +\frac{107/15-10z/3+47z^2/15}{t^4}\\
+ &\qquad-\frac{44/21+28z/9}{t^6}+\frac{32}{35t^8}.
+\end{aligned}
+\]
+For example these expansions can be obtained by starting with
+\(A_0'=0\), forming \(A_i'=\Delta_{i-1}-(i-1)(v-i)A_{i-1}'\)
+and replacing \(\Delta_k R_i\) by
+\(A_i'\prod_{r=i+1}^k\delta_r\) in \eqref{eq:19}. The terms of
+order \(t^0\) are \(\sum_{l=0}^k\binom kl(-z)^l/(2l+1)\).
+
+Now \(t\ge24\) and \(0<z<1\). In the last two rows the coefficient of
+\(t^{-2}\) is at most \(-1\), and the remaining terms together are
+at most \(12t^{-4}\). Hence for \(k=3,4\)
+\[
+ J_k\le I_k(z_k)-2/(3t_k^2)
+ \le I_2(z_2)-2/(3t_2^2)\le J_2 .
+\]
+The middle inequality uses the order of the integrands pointwise.
+Consequently, writing
+\[
+ F_k(v)=\frac{t_k^{2k}}{t_2^4
+   \prod_{i=3}^k (v-i)(47/2-i)(2v-i-47/2)},
+\]
+we have, since \(N\le v-47/2\),
+\[
+ \begin{aligned}
+ \frac{B}{(n+4)A}&=\frac{2T_3}{(v-3)T_2}\le3F_3(v),\\
+ \frac{C}{(n+4)^2 A}
+ &=\frac{9(v+3)T_4}{(v+2)(v-3)(v-4)T_2}
+ \le18\frac{v+3}{v+2} F_4(v).
+ \end{aligned}
+\]
+Both bounds decrease for \(v\ge53/2\). Indeed, up to constant
+factors the denominator of \(F_k\) is a product of \(2k\) terms
+\(v-b\), with four shifts \(1\) and the pairs
+\(i,(i+47/2)/2\) for \(3\le i\le k\). Their mean exceeds \(k/2\),
+so convexity of \(b\mapsto1/(v-b)\) gives the logarithmic derivative
+comparison. At \(v=53/2\) the two bounds are less than \(17/125\)
+and \(41/1000\), respectively. Thus
+\[
+ \chi>\frac{(1-3\cdot17/125)^2}{41/1000}>8+4/9>8+\varepsilon_n .
+\]
+This proves both negative signs on the entire quadrant.
+
+\subsection{Positive combinations on the thirty strips}\label{sec:cones}
+
+Fix \(17\le h\le46\) and use \(v=N+h/2\). We work with
+polynomial matrices. The normalization of the columns matters here.
+For a block ending at \(d=k+s+2j\) put
+\[
+ \Lambda_d=(v-d)_{d-2}\Delta_d,\qquad
+ D_i^{k,j}=v^{j-i}U_{k,i},\qquad
+ F_{k,s,j}=\Lambda_d\big[D_i^{k,j}M^{k,s}_{il}D_l^{k,j}\big]_{0\le i,l\le j}.
+\]
+All multipliers are positive. The factor \(v^{j-i}\) puts every
+column at the same degree bound. We give the polynomial construction
+explicitly so that no rational functions need be reduced.
+
+Define the spectral column
+\[
+ c_i(x)=\sum_{r=0}^i\binom ir(s)_{i-r}(v+k+r)_{i-r}\,q_{k,r}(x).
+\]
+It represents \(U_{k,i} C_i\). Indeed descending from \(i\) to
+\(r\) in Section~\ref{sec:4} gives
+\(\prod_{l=r+1}^i(-d_l/u_{l-1})\) for the vector column and
+\(i-r+1\) times this product for the scalar column. The latter
+factor counts the equal contributions of the successive \(y_l\)'s.
+The tensor case has just the top term. Hence
+\[
+ (F_{k,s,j})_{il}=(k+s+i+l)v^{2j-i-l}
+ \Lambda_d\mathfrak L_k(c_i W_s c_l).
+\]
+To evaluate the functional, form a list indexed by \(k\le b\le d\)
+\[
+ a_b=(k)_{b-k}^2(v+2)_{b-2}(v-d)_{d-b}
+      (\Delta_b T_b)\prod_{r=b+1}^d\delta_r .
+\]
+Record the first entry, replace the list simultaneously by
+\(\lambda_b a_b+a_{b+1}\) dropping the last position, and repeat
+until empty. The recorded values are \(\Lambda_d\mathfrak L_k(x^r)\),
+\(0\le r\le d-k\), by the multiplication rule for \(p_{k,b}\).
+Each initial entry has degree at most \(2d-2+b\) in \(N\), since
+\(\delta_r\) is now linear. Thus the \(r\)-th recorded value has
+degree at most \(2d-2+k+r\). As \(c_i\) has total degree at most
+\(i\) in \(x,N\), each entry of \(F_{k,s,j}\) has degree at most
+\(3d-2\).
+
+For the transverse axial condition write \(m=m_0\), and set
+\[
+ E_m=(v+m+2)_{m-1}^2(v+2m+1)\prod_{r=0}^{m-1}(2v+3+2r).
+\]
+Form one quadratic form with independent lower vectors \(z_i\)
+of lengths \(m-i\) and a common last coordinate \(t\) by setting
+\begin{equation*}
+ G_D=\sum_{i=0}^m E_m\frac{w_i}{w_0}
+ \left(\frac{U_{2,m}}{U_{2+2i,m-i}}\right)^2
+ F_{2+2i,0,m-i}[z_i,t]. \tag{A}\label{eq:arrow}
+\end{equation*}
+Here \(F[z,t]\) denotes evaluation of the form. The top coordinate
+in the original block is \(U_{2+2i,m-i}t\). Thus when the lower
+blocks are positive, minimizing in the \(z_i\)'s gives \(E_m\Lambda_D U_{2,m}^2 S_D t^2/w_0\).
+For clarity, for \(i\ge1\) the weight ratio is
+\[
+ \frac{w_i}{w_0}
+ =\binom mi^2\frac{(1/2)_i i!}{(v+3/2)_i}
+ \frac{(v+2)_{i-1}(v+2i+1)}{(v+m+2)_i^2}.
+\]
+The last numerator factor cancels one copy of \(v+2m+1\) when
+\(i=m\), and the ratio of the \(U\)'s is a constant times
+\((v-m)_i\). Thus each multiplier in \eqref{eq:arrow} is polynomial
+of degree \(3m-1\). The largest matrix has size seven and the
+largest degree is \(3D-2+3m-1=30\) at \(D=8\).
+
+\paragraph{A common negative direction.}
+On an order interval \([l,r]\) from Section~\ref{sec:1}, write a matrix
+\(P(l+X)=\sum_{i=0}^b P_i X^i\), where \(b\) is the maximum entry
+degree. Define the coefficient matrices by
+\[
+ B_j=\begin{cases}
+ P_j & r=\infty,\\
+ \displaystyle\sum_{i=0}^j\binom{b-i}{j-i}(r-l)^iP_i
+       & l<r<\infty .
+ \end{cases}
+\]
+For a singleton use only \(B_0=P(l)\). In the finite case these
+are the coefficients of
+\((1+X)^b P(l+(r-l)X/(1+X))\), with \(B_b=P(r)\).
+The two substitutions express every matrix on the interval as a
+positive multiple of a nonnegative combination of the \(B_j\)'s.
+The combination is nontrivial also at the two endpoints.
+
+Let \(D(B)\) retain just the diagonal and put \(\epsilon=10^{-7}\).
+In the following two tests all coefficient diagonals are positive.
+\begin{itemize}
+\item In the positive test each \(B_j-\epsilon D(B_j)\) is positive
+definite. Completing squares gives a sum of squares on the entire
+interval, with the indicated diagonal term to spare.
+\item In the negative test write
+\(B_0=\left(\begin{smallmatrix}A&b_0\\ b_0^t&c\end{smallmatrix}\right)\)
+with positive lower-degree block \(A\). Take
+\(u=(-A^{-1}b_0,1)^t\). For \emph{every} coefficient we have
+\(u^t(B_j+\epsilon D(B_j))u<0\). Thus this one choice at the
+left endpoint gives strict negativity throughout, in the scaled
+coordinates.
+\end{itemize}
+
+\paragraph{Finite arithmetic.}
+In each interval put \(D=|\sigma|,\ m=D/2-1\).
+Use the positive test on the longest block for each \((k,s)\)
+with the last coordinate in \((2,0)\) omitted. Skip empty blocks
+and singletons, the latter positive by \eqref{eq:6}. If \(\sigma<0\)
+also use the positive test on \(G_D\). Use the negative test on
+\(G_D\) for \(\sigma>0\) and on \(F_{2,0,m}\) for \(\sigma<0\).
+
+These are finite arithmetic assertions. The following counts give
+the number of forms and then the number of coefficient matrices.
+All \(5\,515\) matrices pass the indicated comparisons with the
+same \(\epsilon\). The check is given explicitly since a sign at
+the two endpoints alone would not control the intervening orders.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\(h\)&Positive blocks&Positive \(G_D\)&Common negative vector\\
+\midrule
+\(17\)--\(24\)&\(186,\ 2484\)&\(6,\ 48\)&\(22,\ 402\)\\
+\(25\)--\(46\)&\(126,\ 1722\)&\(17,\ 89\)&\(59,\ 770\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The pseudocode below uses coefficient lists in ascending powers, with
+\((fg)_i=\sum_{j=0}^i f_jg_{i-j}\). In \eqref{eq:19} compute
+\(\Delta_i R_i\) as in Section~\ref{sec:quadrant}. In the list
+for \(F\), the first index is always \(k\). Thus the entire
+calculation uses additions and multiplications of lists and
+ordinary rational arithmetic on the resulting constant matrices.
+\begin{quote}
+\small
+\begin{verbatim}
+positive(B):
+    while B is nonempty:
+        write B = [a, b^t; b, C] with a scalar
+        require a > 0
+        B = C - b b^t / a
+
+test(P, sign, l, r):
+    form B[0], ..., B[last] by the interval formula
+    if sign is minus:
+        partition B[0] at its last coordinate
+        positive(A)
+        solve A y = -b0 by the same square completions
+        u = (y,1)
+    for B in this list:
+        require all diagonal entries > 0
+        if sign is plus: positive(10^7 B - D(B))
+        else: require u^t (10^7 B + D(B)) u < 0
+
+for h = 17,...,46 and each nonempty interval [l,r]:
+    for s = 0,1,2 and k = 2,...,D-s:
+        j = floor((D-k-s)/2)
+        if (k,s) = (2,0): j = j-1
+        if j > 0: test(F[k,s,j], plus, l, r)
+    if sigma > 0: test(G[D], minus, l, r)
+    else:
+        test(G[D], plus, l, r)
+        test(F[2,0,m], minus, l, r)
+\end{verbatim}
+\end{quote}
+
+There remain just the comparisons \eqref{eq:sufficient} for
+\(\sigma<0,\ D>4\). They involve \(D=8\) at \((h,N)=(17,18)\)
+and \(D=6\) at
+\[
+ (17,42\text{--}58),\quad (18,18\text{--}19),\quad
+ (19,11),\quad (22,5),\quad (23,4).
+\]
+In all these cases \(H>-6T\) and \(Z>20V\). To reproduce the
+comparisons with small blocks, let \(p(k,s,i)\) be the last scalar
+left by the loop in \texttt{positive} on \(F_{k,s,i}(N)\),
+stopping before testing that scalar, divided by \(U_{k,i}^2\).
+This retains a common positive factor \(\Lambda_D\).
+The complete additional loop on these 23 pairs is
+\begin{quote}
+\small
+\begin{verbatim}
+j = D/2-2
+t, V, Z = p(2,0,j+1), p(3,1,j), p(2,2,j)
+require Z > 20 V > 0
+require (n+4)(D-2)^2 V > -6 t (n+2)(j+3)^2 (n-2j-2)^2
+\end{verbatim}
+\end{quote}
+This completes the finite comparisons. They test constant forms
+of bounded size. In particular none involves the coefficients of
+a polynomial determinant of \(G_D\).
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:sign}]
+On the strips the positive blocks include all their initial
+subblocks. The one omitted coordinate is precisely the top
+coordinate in the degree-two tensor family. For \(\sigma>0\) the
+test on \(G_D\) gives \(S_D<0\), hence also \(T<0\).
+For \(\sigma<0\) the two tests give \(T<0<S_D\), and the squares
+in Section~\ref{sec:squares} handle the other transverse types.
+Orthogonality and the gauge reduction of Section~\ref{sec:5}
+then give positivity on the full constrained subspace for every
+axis. Section~\ref{sec:quadrant} covers all remaining pairs.
+\end{proof}
+
+\subsection{The sixth-order sign reversal}\label{sec:witness}
+
+At \((N,n)=(3,52)\), \eqref{eq:19} gives
+\[
+ T_2=\frac{6905}{6237},\qquad T_3=\frac{340423}{194040},\qquad
+ T_4=\frac{311558}{125685}.
+\]
+Here \(A=T_2,\ B=4(28/23)T_3,\ C=36(28\cdot29)/(23\cdot22)\,T_4\).
+Cross multiplication in \eqref{eq:quartic} gives
+\[
+ 8<8+\frac{342}{1000}<\chi<8+\frac{343}{1000}
+   <8+\frac{4\cdot50^2}{9\cdot55\cdot58}.
+\]
+Thus the quartic radial term lowers the form after minimization.
+An axially independent quartic \(|y|^2\Phi(W)(y)\) instead carries
+the multiplier \(1-t^2\) on the unit sphere. Its two squared
+weights are
+\[
+ w_0=\frac{55^2}{56^2},\qquad w_1=\frac{2\cdot55}{56^2\cdot58}.
+\]
+The additional cost \(2E/(55\cdot58)\) in
+\(S_4/w_0=T+2E/(55\cdot58)\) reverses the sign. The square
+completion covers the hook and both symmetric inputs, including
+all scalar and vector corrections. This is why \(\ell=2\) and
+\(L=3\) in Corollary~\ref{cor:six}.
 
 \section{Dilation and translation at a global maximum}\label{sec:7}
 
 We prove the estimate needed here without assuming isolation, bounded total volume, a
 mass condition or a priori separation of bubbles.
-We compare the solution with the standard bubble only up to a first
+We compare the solution at a critical point of height comparable
+to the maximum with the standard bubble only up to a first
 relative departure. The exterior contribution at that radius will
 supply the sign of the dilation identity. A translation carries one
 additional inverse power of the radius, so its limiting flux vanishes.
 
 \subsection{The inner limit}
 
-Take any sequence of solutions with \(m_i\to\infty\) and choose any global maxima
-\(x_i\). Use \eqref{eq:4} there, dividing the solutions by the conformal multiplier.
-Drop the index when possible. In scaled coordinates write \(V(y)=\lambda^a u_{\rm
-chart}(\lambda y)\), \(g_\lambda(y)=g_{\rm chart}(\lambda y)\). Thus
-\(V(0)=2^a,\ \nabla V(0)=0,\ 0<V\le C\).
+Take a sequence with \(m_i\to\infty\). We first work at any
+critical points \(x_i\) with \(u_i(x_i)\ge\kappa m_i\), using
+\(\lambda=2u_i(x_i)^{-1/a}\asymp\mu_i\). Use \eqref{eq:4}
+there, dividing the solutions by the conformal multiplier.
+Drop the index when possible. In scaled coordinates write
+\(V(y)=\lambda^a u_{\rm chart}(\lambda y)\) and
+\(g_\lambda(y)=g_{\rm chart}(\lambda y)\). Thus
+\(V(0)=2^a,\ \nabla V(0)=0,\ 0<V\le C_\kappa\).
 
 Interior \(L^q\) estimates at arbitrary finite exponents, followed
 by local regularity, give a subsequential limit \(V_\infty\), initially
@@ -1323,8 +1774,8 @@ CR^{-a}\). Otherwise choose a point maximizing distance to the boundary of the l
 annulus times \(V^{1/a}\), tending to infinity. At that point of value \(M_0\), the ball
 of radius \(M_0^{-1/a}\) lies in the annulus with \(V\le 2^a M_0\) by maximality.
 Interior estimates after scaling imply \(V\ge M_0/2\) on a fixed fraction of the ball.
-Its \(p\)-mass is at least \(c' M_0^{p-n/a}=c'/M_0\), bounded below since \(V\le C\) by
-the global maximum. This contradicts the vanishing mass.
+Its \(p\)-mass is at least \(c' M_0^{p-n/a}=c'/M_0\), bounded below since \(V\le C_\kappa\)
+by the global height bound. This contradicts the vanishing mass.
 
 On the annulus around the unit sphere the functions \(F_i(z)=R^{2a}V(Rz)\) now satisfy
 uniformly elliptic linear equations with bounded potentials \(c R^{2N}V(Rz)^{p-1}\).
@@ -1559,8 +2010,9 @@ coefficients are \(O(\lambda^{2D})\) and a conformal change only adds lower jets
 bounded factors. We may henceforth use \(\lambda^D\) as the denominator in~\eqref{eq:23}
 and \eqref{eq:24}.
 
-Suppose \(\sigma<0\), \(x_i\to x_*\), and the limiting degree \(D\) coefficient is
-nonzero. All Weyl derivatives below order \(\ell\) vanish at \(x_*\). In a limiting
+Suppose \(x_i\to x_*\) and the limiting degree \(D\) coefficient is
+nonzero. For now allow either sign of \(\sigma\). All Weyl derivatives
+below order \(\ell\) vanish at \(x_*\). In a limiting
 orthonormal frame write
 \[
  T(y)=\frac1{\ell!}\nabla^\ell W(x_*)[y,\ldots,y].
@@ -1572,8 +2024,7 @@ linear Weyl polynomial is \(T\), by \eqref{eq:4} and \eqref{eq:29}.
 If \(\operatorname{dist}(x_i,x_*)/\lambda\to\infty\), take a limiting direction of the
 displacements. Taylor's formula for \(\nabla^{\ell-1}W\), which is \(O(\lambda)\) at
 \(x_i\), gives contraction of \(\nabla^\ell W(x_*)\) with this direction equal to zero.
-Thus the top coefficient is admissible along an axis. The last test of
-Section~\ref{sec:5} contradicts \eqref{eq:24}.
+Equivalently, the top coefficient is admissible along this axis.
 
 \emph{Bounded displacement in bubble units.}
 Otherwise pass to a subsequence with displacement divided by \(\lambda\) tending to
@@ -1603,9 +2054,27 @@ and using the translation identities in \eqref{eq:24} now gives
 This contradiction excludes bounded displacement. It is here that
 translation stationarity is essential.
 
-Hence the top coefficient vanishes. Positivity on lower degrees and \eqref{eq:24} force
-the whole limit to be zero. This is the asserted little-oh result, uniformly over the
-choice of maximum.
+Thus for either sign, survival at order \(\ell\) requires a
+unit vector \(e\) with \(\nabla^\ell W(x_*)[e,\cdot,\ldots,\cdot]=0\).
+For \(\sigma<0\) the last test of Proposition~\ref{prop:sign}
+now contradicts \eqref{eq:24}. The top coefficient must vanish,
+and positivity on the lower degrees forces the whole limit to
+vanish. This gives the little-oh estimates.
+
+To pass from critical points to the entire superlevel set, center
+the inner limit argument at any \(z_i\) with \(u_i(z_i)\ge\kappa m_i\),
+scaling by \(2u_i(z_i)^{-1/a}\). The same Green representation gives
+a bubble, now possibly translated and dilated. Multiplying back
+by the chart's conformal multiplier, which tends to one in
+\(C^2_{\rm loc}\) after rescaling, gives the same limit for the
+original solutions. Its strict maximum gives an interior local
+maximum of those solutions in a fixed scaled ball for all large
+\(i\), with height at least half the value at the origin.
+The corresponding critical points are within
+\(O(\mu_i)\) of \(z_i\) and have height at least \(\kappa m_i/2\).
+Taylor expansion along the joining geodesic transfers the estimates
+through order \(\ell\), with remainder \(O(\mu_i^{\ell+1-b})\) at
+order \(b\). The subsequence argument gives uniformity.
 
 If \(Z_{L-1}(g)=\varnothing\), an unbounded sequence would contradict continuity at a
 limiting maximum. The same implication holds for smaller \(j\) by inclusion.
@@ -1615,46 +2084,156 @@ inverse give \(m\le C m^p\), excluding convergence to zero. Every nonzero nonneg
 limit is strictly positive by the kernel, and one bootstraps to smooth convergence.
 \end{proof}
 
+\begin{proof}[Necessity in Theorem~\ref{thm:critical}]
+For \(g\in\mathcal N(o)\) the preceding argument gives lower
+vanishing and the directional condition, the latter automatic for
+\(T_o=0\). With denominator \(\lambda^D\) the limiting polynomial
+in \eqref{eq:24} has top coefficient \(A\), so
+\(\mathfrak d(A)\le\mathcal D(K_\infty)\le0\). These conditions
+persist under \(C^D\) limits, using compactness of the unit sphere
+and the continuous inverse of \(W'\) on \(J_D\).
+
+If \(\mathfrak d(A)=0\), every such limit \(K_\infty\) is the
+unique minimizing lift of its top coefficient. It is even, since
+reflection through the origin fixes the top degree and preserves
+the form. Thus all odd degrees in \eqref{eq:29} are little-oh.
+By \eqref{eq:4} the same holds in \eqref{eq:1} for odd \(b\),
+as lower derivatives in a conformal change gain a power of \(\lambda\).
+For \(\sigma>0\) this precludes \eqref{eq:3} already at \(b=1\).
+
+For \(\sigma<0\), Proposition~\ref{prop:sign} forces \(A=0\),
+equivalently \(o\in Z_\ell(g)\). Sufficiency for this sign follows
+from Theorem~\ref{thm:closure} with \(s=L=\ell+1\) and \(r=D\).
+\end{proof}
+
+The directional condition above can rule out a point even when
+\(\sigma>0\) and all derivatives below order \(L=\ell\) vanish
+there. Indeed, for any fixed unit \(e\) the map
+\[
+ J_D\longrightarrow W'[J_{D-1}],\qquad H\longmapsto\partial_e W'[H]
+\]
+is onto. Integrate a representative in the \(e\)-direction and
+normalize by Lemma~\ref{lem:normal}. The rank is at least \(n\),
+since multiplying a nonzero member of \(J_2\) by arbitrary
+homogeneous polynomials of degree \(D-3\) gives that many independent
+elements of \(J_{D-1}\). The union of these kernels over the unit
+sphere has measure zero by the constant rank and dimension count.
+In a flat chart of a conformally round metric take a generic
+\(H\in J_D\) multiplied by a radial cutoff equal to one near the
+origin and a small nonzero constant as metric logarithm.
+This gives an excluded jet while preserving the operator hypotheses.
+Thus vanishing below \(s=\ell\) no longer suffices for approximation
+by \(\mathcal R_s(o)\) in \(C^{s+2}\).
+
+\begin{proof}[Proof of Corollary~\ref{cor:analytic}]
+First work at critical points of comparable height converging to
+a point where \(g\) is analytic in a neighborhood. Put
+\[
+ q_i=\sum_{d=2}^D\lambda^{d-D}|H_{i,d}|.
+\]
+We have \(q_i\to0\) by the little-oh proof. If the claimed rate for
+\(q_i\) fails, pass to a subsequence with \(q_i/\lambda^\nu\to\infty\).
+Repeat Section~\ref{sec:7} with the cap on the contact radius and
+the denominator in \eqref{eq:23} replaced respectively by
+\[
+ R_*=\lambda^{-1}(\lambda^{a-D}/q_i)^{1/(2a)},\qquad
+ \delta_i=\lambda^D q_i+R^{-a}.
+\]
+In \eqref{eq:23} retain only the limits defining \(\tau\) and
+\(K_\infty\). The coefficient ratios are bounded by construction,
+whereas \(\lambda^D/\delta_i\) need no longer be bounded.
+For the stopping argument, \(R_*\to\infty\), \(\lambda R_*\to0\) and
+\(R_*^{-a}=o(\lambda^D q_i)\). In \eqref{eq:25} a degree
+\(D<d<a\) now costs \(O(\lambda^{D+1})=o(\lambda^D q_i)\).
+The case \(d=a>D\) can occur only for \(d\ge D+2\) by the
+negative entries of the tables, so the logarithm is harmless.
+For \(d>a\) the cost is still \(o(R^{-a})\). These are the only
+changes needed for \eqref{eq:24}, including its strict sign when
+\(\tau>0\), since then the stop is a contact.
+
+Now \(\sum_{d=2}^D |(K_\infty)_d|+\tau=1\). Positivity on
+lower degrees and \eqref{eq:24} imply \((K_\infty)_D\ne0\).
+By Proposition~\ref{prop:sign} it has no admissible axis.
+Thus, passing to limiting frames, \eqref{eq:4} gives
+\[
+ |\nabla^{\ell-1}W(x_i)|=O(\lambda q_i),\qquad
+ q_i^{-1}\nabla^\ell W(x_i)\longrightarrow A_*,
+\]
+where \(A_*\) is a nonzero multiple of
+\(\partial^\ell W'[(K_\infty)_D]\) and contraction in one
+derivative slot is injective as a map on vectors. Here
+\(\delta_i/(\lambda^D q_i)\to(1-\tau)^{-1}<\infty\) because
+the top term survives.
+
+In a fixed analytic chart choose \(n\) components \(F\) of
+\(\nabla^{\ell-1}W\) giving an invertible minor of this contraction.
+Then \(|F(x_i)|=O(\lambda q_i)\) and
+\(\|DF(x_i)^{-1}\|=O(1/q_i)\), since the connection terms are
+\(O(\lambda q_i)\). On a ball of radius \(C\lambda\) about \(x_i\),
+the map \(x\mapsto x-DF(x_i)^{-1}F(x)\) has Lipschitz constant
+\(O(C\lambda/q_i)=o(1)\) by the bounded second derivatives of \(F\).
+For large fixed \(C\) it maps the ball into itself and gives a
+simple zero there. These zeros accumulate at a point where \(DF=0\).
+This contradicts local finiteness of the connected components of
+the analytic zero set \cite[Corollary~2.7(2)]{BiM}.
+
+Hence \(q_i=O(\lambda^\nu)\), giving the assertion at the critical
+points by \eqref{eq:4}. The same Taylor argument as for
+Theorem~\ref{thm:main} applies on the superlevel sets since
+\(\nu\le1\). All their limiting points as \(m\to\infty\) lie in
+\(Z_\ell(g)\). For the local conformal version extend the chosen
+positive multiplier smoothly to \(M\). Heights remain comparable
+and the superlevel condition holds with a smaller fixed \(\kappa\).
+The estimates just proved near the limiting point transfer back
+by conformal covariance, which adds only bounded multiples of
+lower derivatives.
+\end{proof}
+
 \section{Simultaneous realization on a single metric}\label{sec:9}
 
-We give a construction using two adjustable coefficients per bubble. It solves the
-projected equations at specified scales, so a nondegenerate critical point in all
-translation variables is unnecessary. This is useful when the top degree is required to
-be invariant along one axis.
-There are two distinct uses of smallness. The perturbations near
-successive centers must fit together smoothly at their accumulation
-point, and the errors in the two remaining equations must be small
-relative to the square of each perturbation on the bubble scale.
-We keep a fixed transverse polynomial at the accumulation point
-and localize the lower terms. When \(\sigma<0\), the first fixed
-term has degree \(D+1\), while the entire degree \(D\) profile
-is localized with a coefficient tending slowly to zero.
+We prove the realization assertions of
+Theorems~\ref{thm:main}, \ref{thm:closure} and \ref{thm:critical}
+together. Necessity in Theorem~\ref{thm:closure} follows by
+continuity of the Weyl derivatives through order \(r-2\) when
+\(r\ge2\), even for \(C^r\) convergence.
 
-\subsection{Two scalar equations}\label{sec:faces}
+For Theorem~\ref{thm:critical} it remains to treat \(\sigma>0\),
+so \(s=L=\ell\). For the closure assertion it suffices to treat
+strict negativity in \eqref{eq:jets}. Indeed, for the prescribed axis,
+Proposition~\ref{prop:sign} supplies an admissible \(A_-\) with
+\(\mathfrak d(A_-)<0\). If \(\mathfrak d(A)=0\), the average of
+\(\mathfrak d(A\pm t A_-)\) is \(t^2\mathfrak d(A_-)<0\) for
+\(t>0\). Either change is realized by perturbing the normal metric
+logarithm by the indicated term with a fixed cutoff, with no
+change of lower jets and arbitrarily small smooth cost. This
+includes \(A=0\).
 
-Use \(x=(t,y)\). Choose nonzero algebraic Weyl tensors \(W_1,W_2\) supported on disjoint
-four-dimensional transverse coordinate blocks. They can be diagonal on two-forms, with
-sectional entries \(+1\) on \(12,34\), \(-1\) on \(13,24\), zero elsewhere in each
-block. The row sums vanish. Put \(Q_j=\Phi(W_j)\).
+\subsection{Dilation and all translations}\label{sec:faces}
 
-The profiles below have degree at most \(D\) and consist of multiples
-of \(Q_j\) by polynomials in \(t,|y|^2\). They are trace-free, tangential
-and divergence-free. Indeed \(Q_j\) annihilates the radial and axial
-directions, which contain the gradients of the multipliers. The same
-contraction removes the extra divergence term under compactification
-by \(\Omega^2\). The two
-families are orthogonal for \(\mathcal B\), including after \(t\)-differentiation. This
-follows by harmonic decomposition as in~\eqref{eq:16}, or by the disjoint component
-supports and the angular tensor operator in~\eqref{eq:11}.
-
-For \(\sigma>0\) take \(T_D=|y|^{D-2}Q_1\). For \(\sigma<0\) take \(T_D=|x|^{D-2}Q_1\).
-In the former case \eqref{eq:16}, and in the latter the unrestricted negative pivot,
-give an even polynomial \(E\) with this top term and \(\mathcal D(E)<0\). Here and below
-even means even in \(t\) with even total degrees. The lower terms are polynomials in
-\(t^2,|y|^2\) times \(Q_1\), as seen in Section~\ref{sec:5}. For degree four the lower
-space in this family is just the line generated by \(Q_1\). By strict negativity we can
-perturb the lower coefficients so that every even homogeneous degree \(4,\ldots,D-2\) is
-nonzero.
+Use \(x=(t,y)\) with \(t\) along the chosen axis. Put \(d=s+2\).
+Choose a trace-free top term \(T_D\) as follows.
+\begin{itemize}
+\item For Theorem~\ref{thm:critical} with strict negativity,
+take a representative of \(A\) independent of \(t\), as in
+Section~\ref{sec:5}, removing its trace.
+\item For Theorem~\ref{thm:closure} with \(s=\ell\), take
+\(|y|^{D-2}Q\) for a fixed nonzero transverse Weyl quadratic \(Q\).
+Here \(\sigma>0\).
+\item For \(s>\ell\), take \(|x|^{D-2}Q\) with the same choice
+of quadratic.
+\end{itemize}
+In the last two cases one can take \(Q=\Phi(W)\) with sectional
+entries \(+1\) on \(12,34\), \(-1\) on \(13,24\) and zero elsewhere
+in four transverse coordinates, diagonal on two-forms.
+In all cases \(\mathfrak d\) on the normal representative is
+strictly negative, by choice, \eqref{eq:16} or the unrestricted
+negative pivot, respectively. Gauge terms do not change the
+dilation or translation pairings since their derivatives and
+Euler derivatives are again gauge. Thus we have an even polynomial
+\(E\) with top \(T_D\), lower terms in the \(J_j\) and
+\(\mathcal D(E)<0\). Indeed the minimizing odd part vanishes
+by parity and lower positivity. Strict negativity permits small
+perturbations making every even degree \(4,\ldots,D-2\) nonzero.
 
 More explicitly, for a prescribed last coordinate \(t_0\) in each angular block, take
 the lower vector \(-A^{-1}b\,t_0\) for the partition
@@ -1662,141 +2241,247 @@ the lower vector \(-A^{-1}b\,t_0\) for the partition
 matrix. The lower block is positive definite, and strict negativity of the sum of the
 resulting Schur costs is open under the indicated perturbation.
 
+We now arrange one independent linear parameter for each
+translation, with no symmetry assumption on the background.
+Fix a nonzero diagonal Weyl quadratic \(Q_0\). For each coordinate
+\(j\), including \(t\), choose a diagonal Weyl quadratic \(Q_j\)
+on the other \(n-1\) coordinates. Here diagonal refers to the
+underlying tensor on two-forms. Require the \(Q_j\), \(1\le j\le n\),
+to be orthonormal for \(\mathcal B\), orthogonal to \(Q_0\), and
+to satisfy
+\[
+ \mathcal B(E,\partial_l(x_jQ_j))+
+ \mathcal B(x_jQ_j,\partial_l E)=0\qquad(1\le l\le n).
+\]
+These are at most \(2n\) homogeneous linear conditions at each
+successive choice before normalization. The available dimension
+is \((n-1)(n-4)/2>2n\). Indeed the sectional entries satisfy the
+\(n-1\) independent zero row sums, since a relation would give
+\(a_i+a_l=0\) for all distinct indices in the block.
+Each \(x_jQ_j\) belongs to \(J_3\), and \(\partial_j Q_j=0\).
+
 Put
 \[
- O=\epsilon\biggl(t+\sum_{\substack{3\le j\le D-3\\j\ {\rm odd}}}c_j t^j\biggr)Q_2 ,
+ O=\epsilon\sum_{j=1}^n x_jQ_j,\qquad
+ H(q,\mathbf r)=E+O+qQ_0+\sum_{j=1}^n r_jQ_j .
 \]
-where the sum is empty when \(D=4\).
-Take every higher coefficient nonzero and sufficiently small. Then \(\mathcal
-B(Q_2,\partial_t O)\ne0\) by positivity. Choose \(\epsilon>0\) small enough that
-\(\mathcal D(E+O)<0\). Define
+Then \(\mathcal B(H,\partial_l H)=\epsilon r_l\).
+Indeed only even--odd pairings contribute. Derivatives of
+quadratics are gauge. The terms involving \(E\) cancel by the
+imposed conditions. Under coordinate reflections each diagonal
+quadratic is invariant, whereas \(\partial_l(x_jQ_j)\) transforms
+by the product of signs at \(j,l\). Thus for \(j\ne l\) its
+pairing with any of the chosen quadratics vanishes. For \(j=l\)
+it equals \(Q_l\), giving the assertion by orthonormality.
+
+Choose \(\epsilon>0\) small enough that \(\mathcal D(E+O)<0\).
+At \(\mathbf r=0\) the dilation form is a quadratic in \(q\),
+negative at zero with positive leading coefficient. Of its two
+simple roots choose one at which the quadratic metric term is
+nonzero. At most one value of \(q\) can cancel that term since
+\(Q_0\ne0\). Take a short closed interval about that root,
+then small symmetric intervals about zero for each \(r_j\), keeping
+that component nonzero. On the resulting
+box each equation has opposite strict signs on its two faces.
+If \(D>4\), now add to \(O\) small nonzero multiples of
+\(t^l Q_t\) for every odd \(3\le l\le D-3\), where \(Q_t\) denotes
+the quadratic assigned to the \(t\)-direction. These terms are
+in \(J_{l+2}\) and preserve the face signs by compactness. Thus
+every homogeneous degree \(2,\ldots,D\) is nonzero modulo gauge
+throughout the box. At degree three the terms \(x_jQ_j\) have
+distinct reflection characters.
+
+\subsection{Local replacement and the Green function}\label{sec:flat}
+
+For Theorem~\ref{thm:closure} fix \(g\in\mathcal G\) with
+\(o\in Z_{r-2}(g)\). After the smooth conformal change and choice
+of coordinates in Section~\ref{sec:2}, write
+\(g_0=\delta+O(|x|^{r+1})\) at \(o=0\), with differentiated Taylor
+bounds. For \(r=1\) ordinary normal coordinates suffice.
+For Theorem~\ref{thm:critical} with strict negativity set \(r=D\).
+In this case arrange
+\(g_0=\exp T_D+O(|x|^{D+1})\). Indeed after normalizing through
+degree \(D\), a coordinate change and conformal factor of the
+orders in Lemma~\ref{lem:normal} replace \(A\) by \(T_D\)
+and leave the lower degrees unchanged.
+
+On \(B_\rho\) replace \(g_0\) by its indicated model, Euclidean
+in the first case and \(\exp T_D\) in the second. Interpolate by
+a fixed cutoff at scale \(\rho\) to \(g_0\) outside \(B_{2\rho}\).
+Denote the result by \(g_\rho\). The change costs
+\(O(\rho^{1-\alpha})\) in \(C^{r,\alpha}\). We claim that
+\(g_\rho\in\mathcal G\) for small \(\rho\), although its higher
+derivatives need not be uniformly bounded.
+
+Write \(A_g\) for \(P_g\) with the volume density included, acting
+into the dual space. By the derivative count of Section~\ref{sec:7},
+the difference of the forms for \(A_{g_\rho}\) and \(A_{g_0}\)
+is bounded in absolute value on \(u,w\) by
 \[
- H(q,r)=E+O+q Q_1+r Q_2.
+ C\rho^{r+1}\sum_{i,j=0}^N \rho^{i+j-2N}
+       \int_{B_{2\rho}}|\partial^i u|\,|\partial^j w|\,dx .
 \]
-At \(r=0\) the dilation expression is a quadratic in \(q\) negative at zero with
-positive leading coefficient. It has two simple roots. At most one root cancels the
-quadratic component, since this
-component at \(r=0\) is a multiple of \(Q_1\) with coefficient
-affine of slope one in \(q\). Choose the other root \(q_*\). At all \(q,r\)
+Indeed in coordinates scaled by \(\rho\) the metric change is
+\(O(\rho^{r+1})\) in each fixed smooth norm. Integrate by parts
+to leave at most \(N\) derivatives on either function, then scale
+back. The local \(L^2\) norm of \(\partial^i u\) is at most
+\(C\rho^{N-i}\|u\|_{H^N}\) by Sobolev and H\"older. Invertibility
+therefore persists by the inverse bound \(H^{-N}\to H^N\).
+
+Let \(d_0\) denote distance for \(g_0\), and \(G_\rho,G_0\) the
+two kernels. For fixed \(\rho\) the quantity
+\(M_\rho=\sup_{x\ne y} d_0(x,y)^h |G_\rho(x,y)|\) is finite by
+the parametrix. For \(z\in B_{2\rho}\), interior estimates at a
+small multiple of \(\min(\rho,d_0(z,y))\) give
 \[
- \mathcal B(H,\partial_t H)=r\,\mathcal B(Q_2,\partial_t O),
+ |\partial_z^j G_\rho(z,y)|\le
+ C M_\rho\,d_0(z,y)^{-h}\min(\rho,d_0(z,y))^{-j}
+ \qquad (j\le N)
 \]
-by parity and orthogonality. Simplicity of the chosen root and continuity let us
-choose first a small \(q\)-interval bracketing \(q_*\) and then
-a sufficiently short \(r\)-interval about zero. Thus on a small closed rectangle about
-\((q_*,0)\) the two expressions \(\mathcal D(H)\) and \(\mathcal B(H,\partial_t H)\)
-have opposite strict signs on their respective opposite faces. All homogeneous
-components of degrees \(2,\ldots,D\) are nonzero throughout. In particular the odd
-derivatives will be detected even if the maxima converge to the exact bubble centers in
-scaled coordinates.
-The transverse translation pairings vanish by the symmetry imposed
-below. The two face conditions are all that we shall use.
+with \(C\) independent of \(\rho\), by the scaled metric bounds.
+Apply the inverse difference identity
+\(A_{g_\rho}^{-1}-A_{g_0}^{-1}
+ = A_{g_0}^{-1}(A_{g_0}-A_{g_\rho})A_{g_\rho}^{-1}\).
+The form estimate on the two kernels gives
+\[
+ |G_\rho(x,y)-G_0(x,y)|\le C\rho^{r+1} M_\rho\,d_0(x,y)^{-h}.
+\]
+To see the integral bound put \(u=d_0(x,z),\ w=d_0(z,y)\).
+After expanding \(\min(\rho,w)^{-j}\le w^{-j}+\rho^{-j}\)
+it suffices to integrate
+\(\rho^{i+j-2N}u^{-h-i}w^{-h-j}\) over \(B_{2\rho}\).
+For \(i+j<2N\), on \(u\le w\) take out
+\(C d_0(x,y)^{-h}\) and integrate \(u^{-h-i-j}\), at cost
+\(O(\rho^{2N-i-j})\). Interchange \(u,w\) on the other half.
+For \(i=j=N\) split at half the separation about each pole and
+use dyadic annuli outside both balls. The inner integrals cost
+\(O(d_0(x,y)^{-h})\) since \(h+N<n\), and the annular costs
+decay with exponent \(2(h+N)-n=h>0\).
+These integrable bounds also justify the kernel identity off the
+diagonal, by testing first against smooth sources with disjoint
+supports and using local integrability of the kernel derivatives
+through order \(N\).
+
+Absorption now bounds \(M_\rho\) uniformly. Since
+\(\inf_{x\ne y} d_0(x,y)^h G_0(x,y)>0\), the claim follows.
+Fix such a \(\rho\). We will undo the original smooth conformal
+change at the end.
 
 \subsection{The metric family}
 
-Use the sphere with a fixed smooth conformal representative of the round class equal to
-the Euclidean metric on a ball about 0. It is taken radial in stereographic coordinates.
-Impose the finite symmetry group of independent coordinate sign changes in \(y\), except
-that on a reserved triple \(y_1,y_2,y_3\) outside both blocks the product of the three
-signs must be \(+1\). The \(t\)-coordinate is fixed. This group has no fixed transverse
-vector.
-
-For \(\sigma>0\) use the fixed background logarithm \(T_D\) near zero. For \(\sigma<0\) use
+In \(B_\rho\) use the fixed logarithm \(\theta T_d^{\rm fix}\)
+near zero, where
 \[
- T_{D+1}=y_1y_2y_3\,|y|^{D-4} Q_1.
+ T_d^{\rm fix}(y)=
+ \begin{cases}
+ T_D & s=\ell,\\
+ y_1^s Q & s>\ell .
+ \end{cases}
 \]
-The selected fixed polynomial is independent of \(t\), invariant under the group, and
-belongs to \(J_{L+2}\). Its linear Weyl tensor is nonzero by Section~\ref{sec:2}. Cut
-off the fixed logarithm smoothly and radially about zero in the Euclidean ball.
+For the strict case of Theorem~\ref{thm:critical},
+\(r=D=s+2\) and this logarithm is already
+present and we take \(\theta=1\). In the Euclidean model cut it
+off smoothly inside the ball and choose \(\theta>0\) small.
+In both cases it is independent of \(t\), is trace-free and has
+nonzero linear Weyl tensor, by the choice of \(T_D\) or the fact
+that \(y_1^s Q\) is a nonzero member of \(J_d\).
 
 Put \(x_i=(1/i,0)\), \(\rho_i=1/(100 i^2)\), \(\lambda_i=e^{-i^2}\), and take
-\(\eta_i=1\) or \(e^{-i}\) as in Section~\ref{sec:1}. For any sequence of parameters
-\((q_i,r_i)\) in the rectangle add to the logarithm
+\(\eta_i=1\) for \(s=\ell\), \(\eta_i=e^{-i}\) for \(s>\ell\).
+For any sequence of parameters \((q_i,\mathbf r_i)\) in the box
+add to the logarithm
 \begin{equation}\label{eq:30}
- \sum_{i\ge i_0}
+ \theta\sum_{i\ge i_0}
  \chi((x-x_i)/\rho_i)\,\eta_i\lambda_i^D\,
- [H(q_i,r_i)-\mathbf1_{\{\sigma>0\}}T_D]((x-x_i)/\lambda_i)
+ [H(q_i,\mathbf r_i)-\mathbf1_{\{s=\ell\}}T_D]((x-x_i)/\lambda_i)
 \end{equation}
 with a smooth radial cutoff equal to one on the unit ball, zero beyond radius two. The
-supports are disjoint for large \(i_0\). Multiply the whole logarithm by a small fixed
-\(\theta>0\) and exponentiate in the flat ball.
+supports are disjoint and inside the region of the fixed logarithm
+for large \(i_0\). Exponentiate the resulting matrix there.
 
 The sum of localized additions in~\eqref{eq:30} is smooth and flat at zero. Indeed a
 term of degree \(j\) has derivative of order \(k\) bounded by
 \(C_k\eta_i\lambda_i^{D-j}\rho_i^{j-k}\). The degree \(D\) localized term occurs only
-with \(\eta_i=e^{-i}\). These bounds are uniform on the product of the rectangles and
-give continuity into \(C^\infty\) for the product topology. The resulting family has
-trace-free logarithm there.
+with \(\eta_i=e^{-i}\). These bounds are uniform on the product of
+the boxes and give continuity into \(C^\infty\) for the product
+topology. The resulting family has trace-free logarithm near
+the centers. In the critical case the entire degree \(D\) jet
+at zero and all lower jets of \(g_0\) have been preserved.
 
-At zero the first nonzero Weyl derivative has order \(L\), by Lemma~\ref{lem:normal}. It
-stays nonzero on a uniform small ball. The metrics may be taken uniformly close to the
-original conformally round metric in any fixed finite number of norms by choosing
-\(\theta\) small. They then have positive inverse kernel and coercive operator on
-\(H^N\), by Section~\ref{sec:2} and the form estimate.
+\paragraph{The nonvanishing condition.}
+Let \(f\) be the original fixed conformal multiplier, so
+\(g_0=f^{2/a}g\). For a perturbed metric \(g'\) we impose the
+condition on \(\widetilde g=f^{-2/a}g'\). At zero the first
+nonzero Weyl derivative has order \(s\), by the fixed logarithm,
+flatness of the additions and conformal covariance. First use
+only the fixed logarithm. Protect a small ball where
+\(\nabla^s W_{\widetilde g}\ne0\), leaving a collar with the same
+property. Outside this ball an arbitrarily small smooth perturbation
+of \(g'\), independent of the parameters, achieves nonvanishing of
+that derivative on the compact exterior of the collar.
 
-\paragraph{Removing common zeros away from the centers.}
-It remains to arrange \(Z_L(g)=\varnothing\) globally. The following completion is
-independent of the parameters. First use only the fixed logarithm and protect a smaller
-concentric ball where the derivative is nonzero. On the compact exterior of a slightly
-larger ball make an arbitrarily small invariant perturbation with \(W\ne0\) everywhere
-there. To verify this assertion, at a point take an orthonormal basis diagonalizing its
-sign-change stabilizer (a finite commuting group of involutions). The invariant diagonal
-algebraic Weyl tensors have dimension \(n(n-3)/2>n\), by the \(n\) independent row-sum
-equations. Indeed a relation
-among those equations would give coefficients \(a_i\) with
-\(a_i+a_j=0\) for all \(i\ne j\), which forces every \(a_i=0\). Such Weyl tensors can be prescribed
-as variations of curvature by quadratic metric jets with lower jets zero, using the
-normal curvature formula. Average over the stabilizer, cut off near the point and
-transport over its finite orbit.
+Indeed at each point variations with only the degree \(s+2\) jet
+nonzero through that order have image of dimension at least
+\(\dim J_{s+2}>n\) in the derivative, by the principal part
+\(\partial^s W'\), Lemma~\ref{lem:normal} and the nonzero
+conformal factor. For the dimension bound multiply \(Q_0\) by all
+homogeneous polynomials of degree \(s\ge2\). Use cutoffs and
+select more than \(n\) independent components in a local frame.
+The rank persists on a neighborhood. Take finitely many such
+neighborhoods and use all their perturbations as parameters.
+In each neighborhood the common zero set of the chosen components
+in point and parameter space has codimension greater than \(n\).
+Its projection has measure zero by Sard's theorem. Small parameters
+outside the finite union suffice, keeping the collar nonvanishing.
 
-These variations yield surjectivity onto more than \(n\) fixed components in a local
-trivialization, on an open neighborhood by continuity. Take finitely many neighborhoods
-and all their parameter directions. The zero set of each such component map in the
-product of parameters with its neighborhood is a smooth submanifold of codimension
-greater than \(n\), for small parameters. Its projection has measure zero by Sard's
-theorem. This proves the assertion including at points with isotropy. Use perturbations
-supported outside the protected ball, so the intervening annulus keeps the nonzero
-derivative.
-
-Now take \(i_0\) large enough that all additions in~\eqref{eq:30} are inside the
-protected ball and small in \(C^{L+2}\) there. Coercivity and kernel positivity persist.
-The construction uses only the empty-intersection condition, without requiring the top
-derivative to be nonzero on the entire exterior.
+Take \(i_0\) large so that the additions in \eqref{eq:30} are
+supported inside the protected ball and small in \(C^{s+2}\).
+All perturbations after local replacement can be kept in any prescribed
+smooth neighborhood of \(g_\rho\) by the same choices, using the
+finitely many seminorms defining a smaller neighborhood. Thus
+\(g'\in\mathcal G\) uniformly, and \(\widetilde g\) is as close
+to \(g\) in \(C^{r,\alpha}\) as desired. In the solution argument
+we write \(g\) for the metric \(g'\) before restoring the factor.
 
 \paragraph{Estimates at the chosen scales.}
 Write \(b_i=\theta\eta_i\lambda_i^D,\ R_i=\rho_i/\lambda_i\). On \(|z|<R_i\), the
 logarithm in \(x=x_i+\lambda_i z\) is exactly
 \begin{equation}\label{eq:31}
- K_i(z)=b_i H(q_i,r_i)(z)
-       +\mathbf1_{\{\sigma<0\}}\theta\lambda_i^{D+1}T_{D+1}(z).
+ K_i(z)=b_i H(q_i,\mathbf r_i)(z)
+       +\mathbf1_{\{s>\ell\}}\theta\lambda_i^{d}T_d^{\rm fix}(z).
 \end{equation}
-We have \(R_i^{-a}=o(b_i)\). With fixed cutoffs in \(z/R_i\), \(K_i/b_i-H(q_i,r_i)\to0\)
-in the metric norm of Section~\ref{sec:7}, also after a dilation or translation
+We have \(R_i^{-a}=o(b_i)\). After a fixed cutoff of \(K_i\)
+in \(z/R_i\) equal to one near zero,
+\(K_i/b_i-H(q_i,\mathbf r_i)\to0\) in the metric norm of
+Section~\ref{sec:7}, also after a dilation or translation
 derivative (the polynomial on the right is uncut).
 
-For the extra term use \eqref{eq:25} with \(d=D+1\). If \(d<a\) the quotient costs
-\(O(\lambda_i/\eta_i)\), if equal add \(\sqrt{\log R_i}\), and if greater it costs
-\(O(\rho_i^d R_i^{-a}/(\eta_i\lambda_i^D))\). The weighted suprema of the unnormalized
-metric deviations tend to zero. These statements are uniform in every parameter, and
-remain true if the scales decrease faster than specified.
-In particular, in the closest case \(h=2D+1\), the squared cost
-of the extra term relative to \(b_i^2\) is
+For the extra term use \eqref{eq:25} with \(d=s+2>D\).
+If \(d<a\) the quotient costs \(O(\lambda_i^{d-D}/\eta_i)\),
+if equal add a factor \(\sqrt{\log R_i}\), and if greater it
+costs \(O(\rho_i^d R_i^{-a}/(\eta_i\lambda_i^D))\). The weighted
+suprema of the unnormalized metric deviations tend to zero.
+These statements are uniform in every parameter and remain true
+if the scales decrease faster than specified. In the closest case
+\(h=2D+1,\ d=D+1\), the squared relative cost is
 \(O(\rho_i\lambda_i/\eta_i^2)\). Thus the possible failure of
-integrability at degree \(D+1\) does not affect the leading form.
+integrability at the higher degree does not affect the leading form.
 
 \subsection{Solving the projected equation}
 
-Work on the closed sphere with the family just constructed. Let \(B_i,Z_{i,j}\) be
+Work on \(M\) with the family just constructed. Let \(B_i,Z_{i,j}\) be
 rescalings by \(\lambda_i^{-a}\) of \(U\) and of \(ZU,\partial_j U\), cut off smoothly
 using for every test and the bubble the same fixed nonnegative radial profile
 \(\xi((x-x_i)/\rho_i)\) with \(\xi=1\) on \(B_{1/4}\) and support in \(B_{1/2}\)
 within~\eqref{eq:31}.
 
-Use the closed subspace of invariant \(H^N\) functions. The only invariant Jacobi tests
-are dilation and \(t\)-translation. Use the coercive metric form for orthogonality to
-these two cutoff tests, and write \(Y_i\) for that complement in the invariant subspace.
-The Gram matrix of the two tests tends uniformly to their positive flat Gram matrix by
-cutoff convergence and the form bounds.
+Take all \(n+1\) cutoff Jacobi fields as tests. Their Gram
+matrix for the bilinear form of \(P_g\) converges uniformly to
+their positive definite flat Gram matrix by cutoff convergence
+and the form bounds. Write \(Y_i\subset H^N(M)\) for their
+orthogonal complement with respect to this form. This gives a
+uniformly bounded splitting even if the form is indefinite on
+\(H^N(M)\).
 
 \begin{lemma}[Uniform inverse]\label{lem:inverse}
 The bilinear form
@@ -1810,34 +2495,39 @@ convergence and the Euclidean Jacobi equation. In fact the norm is \(O(b_i+R_i^{
 by the linear source estimate with the Jacobi field in place of \(U\), since it and its
 derivatives obey the same bounds as \(U\).
 
-To prove the inverse claim take hypothetical unit approximate null vectors in \(Y_i\).
-The residual then tends to zero on the whole invariant space by testing the two missing
-modes, and on all tests by group averaging. On rescaling about \(x_i\) the vectors have
+To prove the inverse claim take hypothetical unit approximate null
+vectors \(v_i\) in \(Y_i\). By testing the missing modes and using
+the bounded splitting, \(L_i v_i\to0\) in \(H^{-N}\). On rescaling
+about \(x_i\) the vectors have
 a subsequence weakly converging in the local energy sense to an element of \(E\),
 strongly in local \(L^2\). Indeed first cut off in a fixed coordinate ball and use the
-uniform Sobolev bound, then dilate. The limit is an invariant Jacobi field orthogonal to
-both surviving modes by the Gram limit, approximating each mode first by a compactly
-supported one. Thus the limit is zero.
+uniform Sobolev bound, then dilate. The limit is a Jacobi field
+orthogonal to all modes by the Gram limit, approximating each mode
+first by a compactly supported one. Thus the limit is zero.
 
-The potential integral against the squared vectors tends to zero by local convergence
-and the arbitrarily small \(L^{n/(2N)}\) tail of \(U^{p-1}\). Testing against the
-vectors themselves contradicts coercivity. Self-adjointness and the lower bound give
-surjectivity. This proof works along any sequence of parameters.
+The potential integral \(\int B_i^{p-1}v_i^2\,dv_g\) tends to zero
+by local convergence and the arbitrarily small \(L^{n/(2N)}\)
+tail of \(U^{p-1}\). By Cauchy--Schwarz in this weighted integral
+and the uniform Sobolev bound, \(B_i^{p-1}v_i\to0\) in \(H^{-N}\).
+Hence \(P_g v_i\to0\) there, contradicting uniform invertibility
+of \(P_g\) on the compact family. Self-adjointness and the lower
+bound give surjectivity. This proof works along any sequence of
+parameters.
 \end{proof}
 
 We solve for \(w_i\in Y_i\) by contraction.
-The residual \(J_w(g,B_i)\) has \(H^{-N}\) norm \(o(b_i)\). In the core the linear term
-\(DP_0[H]U\) vanishes identically by the TT property proved in Section~\ref{sec:3}. For
-polynomial inputs this also follows by cutting them off radially, preserving TT, and
-restricting back to the core. The other linear terms and higher metric terms are
-\(o(b_i)\) by \eqref{eq:31} and the estimates of Section~\ref{sec:7}. Cutoff errors on a
+The residual \(J_w(g,B_i)\) has \(H^{-N}\) norm \(O(b_i)\).
+In scaled coordinates its leading term is \(b_i F_H\), where
+\(H=H(q_i,\mathbf r_i)\). The linear approximation follows from
+\eqref{eq:31} and the strong metric norm convergence there. Higher
+metric terms cost \(o(b_i)\) by Section~\ref{sec:7}. Cutoff errors on a
 scaled annulus of radius comparable with \(R_i\) have dual norm \(O(R_i^{-a})\) by the
 same derivative counting as in~\eqref{eq:26}. These estimates transfer to
 closed-manifold dual norms by testing functions cut off in a fixed coordinate ball and
 using critical scaling.
 
 Thus the equation \(J_w(g,B_i+w_i)|_{Y_i}=0\) has a unique small solution in \(Y_i\)
-with \(\|w_i\|_{H^N}=o(b_i)\). Indeed the nonlinear remainder has Lipschitz bound
+with \(\|w_i\|_{H^N}=O(b_i)\). Indeed the nonlinear remainder has Lipschitz bound
 tending to zero on shrinking balls uniformly in \(i\), by H\"older's inequality with
 exponent \(p+1=2n/(n-2N)\) and continuity of \(s\mapsto(s_+)^{p-1}\) from bounded
 \(L^{p+1}\) sets to \(L^{(p+1)/(p-1)}\) with modulus \(C(t+t^{\min(p-1,1)})\). Writing
@@ -1853,28 +2543,34 @@ twice the inverse bound times the dual norm of the initial residual.
 A zero initial residual allows \(w_i=0\).
 
 For each fixed \(i\) the result depends continuously on the whole product of parameters.
-This follows from smooth metric convergence, the explicit two-mode orthogonal
-projections and continuity of inversion on the complement, or by adjoining a
-two-dimensional identity on its orthogonal space before inversion.
+This follows from smooth metric convergence, the explicit Gram
+projections and continuity of inversion. More explicitly, extend
+the restricted bilinear form to the fixed space by the identity
+matrix on the mode coefficients, with zero cross terms, and
+extend the right hand side by zero on the modes.
 
 \subsection{The remaining equations}
 
 \begin{lemma}[Reduced residuals]\label{lem:residual}
-Let \(X=Z,\partial_t\) in the scaled coordinates, with cutoff Jacobi test \(Z_{i,X}\).
+Let \(X=Z\) or any \(\partial_j\) in the scaled coordinates, with cutoff Jacobi test \(Z_{i,X}\).
 Uniformly on the product,
 \begin{equation}\label{eq:32}
  b_i^{-2} J_w(g,B_i+w_i)[Z_{i,X}]
  =\frac a2 C_{N,n}\mathcal B(H,X_0H)+o(1).
 \end{equation}
-Here \(H=H(q_i,r_i)\). \end{lemma}
+Here \(H=H(q_i,\mathbf r_i)\). \end{lemma}
 \begin{proof}
-The part linear in \(w_i\) costs \(o(b_i^2)\) by the bound on \(L_i Z_{i,X}\). For the
-nonlinear part use \(|Z_{i,X}|\le C B_i\) with the same cutoff. For \(s\ge0\),
+We keep the first scalar correction, since the prescribed top
+term need not be TT. Pass along any subsequence to a limiting
+profile, also denoted by \(H\). Write \(\phi=XU\).
+The linear contribution of \(w_i\) is \(O(b_i^2)\) by the bound
+on \(L_i Z_{i,X}\). For the nonlinear remainder use
+\(|Z_{i,X}|\le C B_i\) with the same cutoff and, for \(s\ge0\),
 \[
  s |(s+t)_+^p-s^p-p s^{p-1}t|
  \le C(s^{p-1}|t|^2+|t|^{p+1})
 \]
-by splitting at \(|t|=s/2\). This gives \(o(b_i^2)\) also for \(p<2\).
+by splitting at \(|t|=s/2\). This gives \(O(b_i^2)\) also for \(p<2\).
 
 For the pure bubble residual extend the scaled metric logarithm by a radial cutoff equal to one on \(B_{1/2}\) and supported in \(B_{3/4}\) in units of \(R_i\) and use the full flat bubble and Jacobi field. The
 error is \(O(R_i^{-2a})\), since all terms on the annulus have the decay of two bubbles
@@ -1882,7 +2578,7 @@ and total derivative order \(2N\), or decay as \(U^{p+1}\), and the exterior fla
 residual is zero.
 
 Write \(U_\tau(z)=e^{a\tau}U(e^\tau z)\) for dilation and
-\(U_\tau(z)=U(z+\tau e_t)\) for translation. In either case a
+\(U_\tau(z)=U(z+\tau e_j)\) for translation in direction \(j\). In either case a
 change of variables in the action gives
 \[
  \left.\frac{d}{d\tau}J(\exp K,U_\tau)\right|_{\tau=0}
@@ -1890,26 +2586,80 @@ change of variables in the action gives
 \]
 where \(J_K\) denotes differentiation in the logarithmic metric
 coordinate. At \(K=0\) the metric derivative vanishes.
-Expand by \eqref{eq:31} and the polarized bounds in Section~\ref{sec:7}. The
-limit after division by \(b_i^2\) is \(-J_{gg}(H,X_0H)\). The mixed source for \(H\)
-vanishes, giving \eqref{eq:32} by \eqref{eq:5}--\eqref{eq:6}. In particular no estimate
-of second parameter derivatives of a nonlinear correction has been assumed.
+Expand by \eqref{eq:31} and the polarized bounds in Section~\ref{sec:7}.
+The pure bubble contribution divided by \(b_i^2\) therefore tends
+to \(-J_{gg}(H,X_0H)\).
+
+In particular the full residual is \(O(b_i^2)\) in \(H^{-N}\),
+since it vanishes on \(Y_i\) and the splitting is bounded.
+Rescale \(w_i/b_i\) in the bubble chart, with a cutoff in a fixed
+coordinate neighborhood as in Lemma~\ref{lem:inverse}. It converges
+along a subsequence weakly in \(E\) and strongly in local \(L^2\)
+to a solution \(w_H\) of \(\mathcal L w_H=-F_H\).
+Indeed divide the equation by \(b_i\) and test on fixed scaled
+balls. The initial residual gives \(F_H\), the scalar linearization
+converges on compact tests, and \(\|\mathcal N_i(w_i)\|_{H^{-N}}=o(b_i)\).
+
+In this scaling \(L_iZ_{i,X}/b_i\) converges in the dual norm to
+\(DP_\delta[H]\phi\), by the linear source estimate with \(\phi\)
+in place of \(U\), since \(R_i^{-a}=o(b_i)\). The linear and
+nonlinear contributions of \(w_i\), divided by \(b_i^2\), thus
+have sum tending to
+\[
+ \langle DP_\delta[H]\phi,w_H\rangle
+ -\frac{cp(p-1)}2\int U^{p-2}\phi\,w_H^2 .
+\]
+For the nonlinear limit, the preceding pointwise bound gives
+an \(L^1\) term of size \(O(b_i^{p-1})\) and a constant times
+\(U^{p-1}\) times the square of the rescaled correction.
+The latter is uniformly integrable on compact sets by strong
+\(L^2\) convergence, with uniformly small tails by H\"older.
+After passage to pointwise convergence almost everywhere, Taylor
+expansion at \(U>0\) and uniform integrability give the limit.
+
+This sum equals \(-\langle F_{X_0H},w_H\rangle\). Indeed
+differentiating covariance as in Section~\ref{sec:7} gives
+\[
+ F_{X_0H}+DP_\delta[H]\phi=(X+2N\epsilon_X)F_H .
+\]
+Pair the right side with \(w_H\) and use \(X^*=-X-2N\epsilon_X\).
+The result is
+\[
+ \langle \mathcal L w_H,Xw_H\rangle
+ =\frac{cp(p-1)}2\int U^{p-2}\phi\,w_H^2 ,
+\]
+by invariance of the flat kinetic energy and integration by parts
+in the potential, using \(a(p-1)=2N\).
+To justify the pairing, first cut off \(H\) at large radius and choose
+the energy solution orthogonal to \(K\). For these inputs the
+solution divided by \(U\) is smooth on the sphere by elliptic
+regularity, so the differentiations are valid. The cutoffs converge
+in the metric norm together with their \(X_0\)-derivatives. The
+solutions converge in \(E\) by the inverse bound, and all terms
+in the identity for the sum are continuous in these norms since
+\(|\phi|\le C U\). Any fixed kernel component can be added
+throughout. Combining the sum with the pure bubble term gives
+\eqref{eq:32} by \eqref{eq:5}--\eqref{eq:6}. The subsequence
+argument proves uniformity.
 \end{proof}
 
-\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+\begin{proof}[Completion of the proofs of Theorems~\ref{thm:main}, \ref{thm:closure} and~\ref{thm:critical}]
 Choose \(i_0\) sufficiently large for the face signs of Section~\ref{sec:faces} to
-persist simultaneously in~\eqref{eq:32}. Increasing \(i_0\) simply fixes earlier
-coefficients to zero in the local additions, and all uniform estimates hold for these
-truncated families as well. For any finite initial set of indices, fix the remaining
+persist simultaneously in~\eqref{eq:32}. The estimates are uniform
+also when \(i_0\) increases. Indeed, allowing each earlier localized
+addition to be absent enlarges its parameter space by one isolated
+point and still gives a compact family by the same tail estimates.
+At every retained index \eqref{eq:31} is unchanged.
+For any finite initial set of indices, fix the remaining
 parameters arbitrarily. The Poincar\'e--Miranda theorem applied to the finite product of
-rectangles gives simultaneous zeros for the selected indices, since for each coordinate
+boxes gives simultaneous zeros for the selected indices, since for each coordinate
 the two opposite face signs are uniform in every other coordinate. Compactness of the
 countable product and continuity for each index give a common parameter sequence
 annihilating every residual.
 
-Freeze this metric. For each index the residual vanishes first on the full invariant
-space by the direct sum decomposition, then on all functions by averaging. Thus
-\(u_i=B_i+w_i\) solves \(P_g u_i=c(u_i)_+^p\).
+Freeze this metric. For each index the residual vanishes on the
+whole space by the direct sum decomposition. Thus \(u_i=B_i+w_i\)
+solves \(P_g u_i=c(u_i)_+^p\).
 
 \emph{Positivity and regularity.}
 We show that the weak solutions are smooth and strictly positive. For fixed \(i\) write
@@ -1921,6 +2671,32 @@ gains integrability by this same mapping. Successively inverting by the common N
 series at old and new exponents gives all finite \(r\), taking steps smaller than
 \(2N/n\) in reciprocal exponents. Elliptic regularity gives continuity. The positive
 inverse kernel and the nonzero bubble norm give strict positivity, hence smoothness.
+
+\emph{Volume.}
+In the normalization of Section~\ref{sec:2} the round volume is
+\(V_c=\int_{\mathbb R^n}U^{p+1}\).
+The norm bound on \(w_i\) gives weak concentration at zero with
+this mass. For the strict inequality use the projected equation
+tested on \(w_i\). Taylor expansion, with the uniform modulus of
+the scalar Hessian used in the contraction, gives
+\[
+ J(g,B_i+w_i)=J(g,B_i)+\tfrac12 J_w(g,B_i)[w_i]+o(b_i^2).
+\]
+The second term divided by \(b_i^2\) tends along the subsequence
+of Lemma~\ref{lem:residual} to \(\tfrac12\langle F_H,w_H\rangle\)
+by strong convergence of the divided initial source and weak
+convergence of the correction. In \(J(g,B_i)\) replacing the cutoff
+bubble by \(U\) with the extended logarithm costs \(O(R_i^{-2a})\).
+The linear metric variation vanishes. Thus the two quadratic
+terms combine by \eqref{eq:5}--\eqref{eq:6} to give, uniformly,
+\[
+ \left(\frac12-\frac1{p+1}\right)c
+ \left(\int_M u_i^{p+1}\,dv_g-V_c\right)
+ =-\frac a4 C_{N,n} b_i^2\mathcal B(H,H)+o(b_i^2).
+\]
+Here we used the equation to evaluate the action at both solutions.
+The form is uniformly positive on the compact set of profiles, so
+the strict inequality holds after dropping finitely many indices.
 
 \emph{Location of all global maxima.}
 We have \(\|u_i-B_i\|_{p+1}\to0\) and the bubble norm tends to a positive constant. In
@@ -1935,72 +2711,179 @@ Likewise a maximum escaping all fixed scaled balls about \(x_i\) contradicts the
 tail estimate.
 
 Thus the functions rescaled by \(\lambda_i\) are uniformly bounded. They converge on
-compact sets to \(U\) by regularity and norm convergence. Its unique maximum is at zero.
-Therefore \emph{every} global maximum is \(x_i+o(\lambda_i)\) and \(M_i\to2^a\).
+compact sets in \(C^2\) to \(U\) by regularity and norm convergence.
+Its unique maximum is at zero. Therefore \emph{every} global maximum
+is \(x_i+o(\lambda_i)\) and \(M_i\to2^a\). Strict concavity on a
+small fixed scaled ball gives uniqueness and nondegeneracy for large \(i\).
 
 \emph{Transfer of the jets.}
 On these compact sets the scaled metric logarithm divided by \(b_i\) is
-\(H(q_i,r_i)+o(1)\) smoothly by \eqref{eq:31}. Thus for \(0\le j\le\ell\) the rescaled
+\(H(q_i,\mathbf r_i)+o(1)\) smoothly by \eqref{eq:31}. Thus for \(0\le j\le\ell\) the rescaled
 \(j\)-th Weyl derivative divided by \(b_i\) at any maximum equals \(\partial^j
 W'[H_{j+2}](0)+o(1)\), where \(H_{j+2}\) denotes the degree \(j+2\) component of that
-profile. Its norm is uniformly bounded below by compactness of the rectangle,
-nonvanishing of the component and injectivity on \(J_{j+2}\). Undoing the scale
-multiplies the norm by \(\lambda_i^{-j-2}\). The derivative of order \(L\) stays nonzero
-by continuity at zero. This proves \eqref{eq:3} and sharpness of \eqref{eq:2}.
+profile. Its norm is uniformly bounded below by compactness of the box,
+nonvanishing of the component modulo gauge and Lemma~\ref{lem:normal}. Undoing the scale
+multiplies the norm by \(\lambda_i^{-j-2}\). The derivative of order \(s\)
+stays nonzero by continuity at zero. For \(s=L\) this proves
+\eqref{eq:3} and sharpness of \eqref{eq:2}, since \(Z_j\subset Z_L\)
+for \(j\ge L\). The sphere is available by Section~\ref{sec:2}.
 
-For a prescribed positive modulus tending to zero, choose the scales still smaller so
-its supremum on \((0,i\lambda_i]\) is at most \(e^{-2i}\). All estimates used
-in~\eqref{eq:30}--\eqref{eq:32} persist, proving the final modulus assertion.
+For \(s>\ell\) and any prescribed positive modulus tending to
+zero, choose the scales still smaller so its supremum on
+\((0,i\lambda_i]\) is at most \(e^{-2i}\). All estimates used
+in~\eqref{eq:30}--\eqref{eq:32} persist.
 
-\emph{Constant curvature of the background.}
-To obtain \(Q_{2N}=c/a\) on the background itself, take any one of the constructed
-solutions \(u_0\) and replace \(g\) by \(u_0^{2/a}g\), the other solutions by
-\(u_i/u_0\). Invertibility, kernel positivity and the common-zero conditions are
-preserved by covariance. The smooth divisor is bounded above and below, and tends on the
-inner scale to a constant. The same mass argument locates every new maximum at
-\(x_i+o(\lambda_i)\). In computing any derivative up to \(\ell\) the lower jets
-introduced by the conformal change cost an extra factor of at least \(\lambda_i\)
-relative to \eqref{eq:3}, while the derivative at the limiting point is preserved up to
-a nonzero multiple.
+\emph{Restoring the conformal factor.}
+For any fixed smooth positive \(F\), replace \(g\) by \(F^{2/a}g\)
+and \(u_i\) by \(u_i/F\). Invertibility, kernel positivity, the
+volume measures and common-zero conditions are preserved. The
+smooth divisor is bounded above and below and tends on the inner
+scale in \(C^2\) to \(F(0)\). The same mass and concavity arguments
+give a unique nondegenerate maximum at \(x_i+o(\lambda_i)\) with
+\(\mu_i\asymp\lambda_i\). In computing any derivative up to \(\ell\)
+the lower jets introduced by the conformal change cost an extra
+factor of at least \(\lambda_i\) relative to \eqref{eq:3}, while
+the derivative of order \(s\) at zero changes by a nonzero factor.
+
+Take \(F=f^{-1}\) for the approximating metrics. The exterior
+perturbation was chosen for precisely this representative.
+Undoing the fixed coordinate and conformal changes preserves
+the agreement through degree \(D\) in the strict case. This
+proves sufficiency in Theorem~\ref{thm:critical} since
+\(\mathcal R_L(o)\subset\mathcal N(o)\).
+In Theorem~\ref{thm:closure} the agreement through order \(r\)
+follows in the same coordinates since the fixed term has degree
+\(s+2>r\) and the localized additions are flat at zero.
+For the separate assertion about constant positive \(Q_{2N}\)-curvature
+take \(F\) equal
+to one of the constructed solutions. This preserves \(Z_s=\varnothing\)
+without requiring closeness or nonvanishing of \(\nabla^s W\)
+everywhere in the new representative. Finally undoing the
+normalization of \(c\) multiplies the solution volumes and \(V_c\)
+by the same constant and has no effect on the conclusions.
+\end{proof}
+
+\begin{proof}[Preserving the critical jet at equality in Theorem~\ref{thm:critical}]
+If \(A=0\), use Theorem~\ref{thm:closure} with \(s=\ell+1\)
+and \(r=D\). Suppose \(A\ne0\) and \(\mathfrak d(A)=0\) in
+\eqref{eq:jets}, so \(\sigma>0\). Keep a trace-free representative
+\(T_D\) independent of \(t\) in the local replacement of
+Section~\ref{sec:flat}. Take \(T_-\) of the same kind representing
+\(A_-\) above. For each \(i\) choose a sign so that
+\[
+ T_{D,i}=T_D\pm e^{-i}T_-
+\]
+has strictly negative minimized form, by the averaging argument.
+Use Section~\ref{sec:faces} separately for each \(T_{D,i}\), obtaining
+profiles \(H_i\) on compact boxes. Their coefficients can be kept
+uniformly bounded. Indeed the minimizing lower terms depend linearly
+on the top, the auxiliary quadratics are normalized, and the roots
+in \(q\) are bounded since the positive leading coefficient is fixed.
+All small perturbations and box widths may be taken at most one.
+Let \(\delta_i>0\) be the least absolute value of the leading
+terms on the right of \eqref{eq:32} on their respective faces.
+We need no uniform lower bound for \(\delta_i\).
+
+Take \(s=\ell\), \(\theta=\eta_i=1\) and use \(H_i-T_D\) in
+\eqref{eq:30}, subtracting the \emph{original} top term.
+The localized degree \(D\) change is now \(O(e^{-i})\) in
+coefficients. The smoothness, flatness and compactness estimates
+therefore persist uniformly for \(0<\lambda_i\le e^{-i^2}\).
+For compactness of the metric family alone we can include zero
+scales by continuing each coefficient \(\lambda_i^{D-j}\)
+to zero, retaining the degree \(D\) term.
+
+For each fixed \(i\) let \(\lambda_i\downarrow0\). In the cutoff
+of the bubble and tests and in the local estimates use the radius
+\(\widehat\rho_i=\min(\rho_i,\lambda_i^\beta)\) with
+\(0<\beta<1-D/a\), leaving the metric cutoff unchanged.
+Then \(R_i=\widehat\rho_i/\lambda_i\) satisfies
+\(R_i^{-a}=o(\lambda_i^D)\), and on the scaled ball we have
+exactly \(K_i=\lambda_i^D H_i\). The weighted suprema tend to zero
+by \(O(\widehat\rho_i^D)\), and cutoff convergence in the metric
+norm, also for the differentiated profiles, follows from \(D<a\).
+Thus the proofs of Lemmas~\ref{lem:inverse} and~\ref{lem:residual}
+apply as \(\lambda_i\downarrow0\), uniformly in all parameters and
+all other scales. They use only these local estimates and compactness
+of the ambient family in \(\mathcal G\).
+
+Choose each scale small enough that the projected solution exists,
+\(\|w_i\|_{H^N}\le 1/i\) and the error in \eqref{eq:32} is less
+than \(\delta_i/2\). These choices are independent. The product argument and the
+location of the maxima now give a metric in \(\mathcal N(o)\)
+after restoring the conformal factor. The localized changes are
+flat at \(o\), so the prescribed jet is unchanged.
 \end{proof}
 
 \section{Scope of the computation}\label{sec:10}
 
-The exact arithmetic in \code{verify.py} is part of the sign proof
-in Section~\ref{sec:6}. Its inputs are the rational recurrences
-and the proposed partition of the integer pairs. The program derives
-the seven moment polynomials, checks the degree reduction in
-\eqref{eq:20}, and verifies the symmetry and pivot signs of the
-matrices required on the \(81\) order intervals for \(17\le h\le46\). It tests the sign of \eqref{eq:16}
-on every strip and the three lower-bound inequalities where
-\(\sigma<0\). For the unbounded quadrant it tests the mixed polynomial
-coefficients described in Section~\ref{sec:6}.
+Section~\ref{sec:cones} gives the recurrences, coefficient
+comparisons and loop limits for the thirty strips. The routine \code{cones} in \code{verify.py} performs
+those comparisons using exact rational arithmetic. It starts from
+\eqref{eq:19} and the partition in Section~\ref{sec:1}. The beta
+identity, the degree bound and the proof for \(h\ge47\) use no
+interpolation.
 
-There are separate consistency checks. For every vector and scalar
-column with \(k+s+2j\le8\), the program substitutes the recurrence
-and multipliers of \eqref{eq:13} into the projection equations
-over \(\mathbb Q(n)\), applying \(W_s(A_k)\) before truncation.
-The latitude integrals in
-Section~\ref{sec:5} are evaluated over \(\mathbb Q(n)\) for each
-\(D=4,6,8\). For \((N,n)=(3,27),(3,52),(6,34),(11,41),(18,53)\),
-the program evaluates all seven moments directly from
-\eqref{eq:7}--\eqref{eq:8} and compares them with the interpolated
-values. It checks the fractions of Section~\ref{sec:witness},
-including both normalizations of the transverse cost. At \((3,27)\)
-it also checks that projecting the radial operator to its initial
-coordinate before taking powers changes the answer.
+For a separate check we retain the original calculation. It expands the
+angular-degree-two resolvent, reconstructs the seven cleared moments by
+rational interpolation, and applies the radial operators before
+truncation. It checks symmetry and \(1\,245\) pivot signs over the
+\(81\) order intervals, the transverse cost and the three
+hook and symmetric inequalities where \(\sigma<0\). It also checks
+the quadrant by finite differences. The two routes share the
+classification and angular normalizations. The routine
+\code{compare\_moments} checks equality in \eqref{eq:21} as a
+polynomial identity for each \(j\). It sets \(v=X,\ N=X^{19}\),
+which separates the monomials \(v^i(N^2)^b\) since \(i\le36\).
+On each strip
+\code{compare\_blocks} compares every entry through the largest
+required degree over \(\mathbb Q(N)\), a total of \(1\,472\)
+identities. The polynomial matrix tests never call the
+interpolation routine.
 
-The geometric identification of the form, the angular
-decomposition, the a priori degree bounds that justify interpolation,
-the estimates at a moving maximum and the construction of solutions
-are proved in the text. The program uses only integer and rational
-arithmetic and requires no external tables.
+As a further check on \eqref{eq:quartic}, set
+\(X=N-3,\ Y=n-2N-47\), and multiply \(A,B,C\) there by
+\(\Lambda_4\), calling the results \(a_1,b_1,c_1\). Then
+\[
+ \begin{aligned}
+ P&=((n+4)a_1-3b_1)^2-8a_1c_1,\\
+ Q&=9(n+3)(n+6)P-4(n-2)^2 a_1c_1
+ \end{aligned}
+\]
+have nonnegative coefficients in \(X,Y\) and positive constants.
+Indeed \(a_1,b_1,c_1\) have total degree at most ten by
+Lemma~\ref{lem:moments} and its proof. The routine \code{quadrant}
+multiplies out the two polynomials, of degrees at most 22 and 24,
+using \(Y=X^{25}\) to keep all monomials distinct. This also gives
+nonnegative coefficients in \(\binom Xi\binom Yj\), since
+\(X\binom Xi=i\binom Xi+(i+1)\binom X{i+1}\).
+The integral comparison in Section~\ref{sec:quadrant} proves
+the inequalities independently.
+
+For all vector and scalar columns through degree eight the program
+substitutes \eqref{eq:13} in the projection equations over
+\(\mathbb Q(n)\). It checks the latitude integrals in
+Section~\ref{sec:5}, the multipliers in \eqref{eq:arrow} and the
+two ratios used to complete squares over the same field for \(D=4,6,8\).
+At \((N,n)=(3,27),(3,52),(6,34),(11,41),(18,53)\) it compares
+all seven moments from \eqref{eq:7}--\eqref{eq:8} with both moment
+calculations. It retains the exact values of both transverse
+normalizations and the other three costs at \((3,52)\). At
+\((3,27)\) it checks that compressing the radial operator to
+the initial coordinate before taking powers changes the answer.
+The geometric reductions, flux estimates and construction of solutions
+are proved in the text.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \clearpage
 \begin{thebibliography}{99}
+\bibitem{BiM}
+E.~Bierstone and P.~D.~Milman,
+\doi{10.1007/BF02699126}{Semianalytic and subanalytic sets},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{67} (1988), 5--42.
+
 \bibitem{BM}
 S.~Brendle and F.~C.~Marques,
 \doi{10.4310/jdg/1231856261}{Blow-up phenomena for the Yamabe equation II},

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Exact sign certificates for the Weyl derivative bounds.
 
-All computations use integers, fractions and rational functions.  The
-moment polynomials are derived at runtime.  The section and equation
-numbers refer to the accompanying paper.  Requires Python 3.8 or newer.
+The primary strip proof works with the beta recurrence, polynomial
+matrices and a fixed test vector on each interval. The original resolvent
+calculation, interpolation and scalar certificates run as independent
+regressions. Standard library only, Python 3.8 or newer.
 """
 
 from fractions import Fraction as Q
@@ -18,6 +19,7 @@ def rising(x, m):
     return prod((x + i for i in range(m)), start=Q(1))
 
 
+# Independent regression: the original angular-two resolvent calculation.
 def coeffs(v):
     # q_j(A) applied to (c-zeta)^(-3). Key (l,b) means
     # (c^2-1)^l c^b / (c-zeta)^(3+2l+b).
@@ -105,7 +107,7 @@ def spectral_den(v, N, j):
 
 
 def derive():
-    """Interpolate the cleared moments (21) after checking (20)."""
+    """Legacy interpolation, including the original degree-drop test."""
     tables = [[] for _ in range(7)]
     samples = list(range(40, 81))
     for v in samples:
@@ -448,7 +450,9 @@ def weight(n, m, j):
         / (rising(a + b, 2 * j) * rising(a + b + j - 1, j))
     )
     return (
-        norm * comb(m, j) ** 2 * (rising(b + j, m - j) / rising(a + b + 2 * j, m - j)) ** 2
+        norm
+        * comb(m, j) ** 2
+        * (rising(b + j, m - j) / rising(a + b + 2 * j, m - j)) ** 2
     )
 
 
@@ -469,7 +473,10 @@ def other_types(n, D, P):
     yield (4 * t * (n + 2) + e**2 * v * (n + 4)) / vnorm
     scale = 2 * (D - 2) * (n + D) / ((D * D - 2) * n - D * D)
     rows = [
-        (t * n * (n - 3) * (n + 2) / (3 * (n - 2) * (n - 1) * (n + 1)), -m * (n + 1) / H),
+        (
+            t * n * (n - 3) * (n + 2) / (3 * (n - 2) * (n - 1) * (n + 1)),
+            -m * (n + 1) / H,
+        ),
         (v * e**2 * (n + 4) / (8 * (n + 1)), m * (n - 1) / H),
         (
             z * scale**2 * (n + 2) / (2 * (n - 2) * (n + 1) ** 2),
@@ -533,6 +540,330 @@ def intervals(d):
         yield lo, (r[i + 1][0] - 1 if i + 1 < len(r) else None), code
 
 
+# Section 6. The direct beta recurrence and positive matrix coefficients.
+# No sampling of moments, rational pivot functions or external data here.
+def delta(v, N, k):
+    return prod((v - i) ** 2 - N**2 for i in range(1, k + 1))
+
+
+def angular_means(v, N, d):
+    """Yield Delta_k T_k, with all spectral denominators cleared."""
+    # A[i] = Delta_i R_i. The boundary term R_0 is zero.
+    A = [0]
+    D = 1
+    for k in range(1, d + 1):
+        A.append(D - (k - 1) * (v - k) * A[-1])
+        D *= (v - k) ** 2 - N**2
+        if k == 1:
+            continue
+        # Lifting Delta_i to Delta_k uses only multiplication.
+        acc, lift = 0, 1
+        for i in reversed(range(1, k + 1)):
+            acc += (
+                (-1) ** (k - i)
+                * comb(k - 1, i - 1)
+                * rising(v - k, k - i)
+                * rising(v - i + Q(1, 2), i - 1)
+                * A[i]
+                * lift
+            )
+            lift *= (v - i) ** 2 - N**2
+        yield (
+            Q(k, 2 * (2 * k + 1)) * D
+            + k * k * v * (2 * v - 1) * acc / (4 * rising(Q(3, 2), k))
+        )
+
+
+def leading(v, k, j):
+    return rising(k, j) * rising(v - j, j)
+
+
+def profiles(v, k, s, j):
+    """U_{k,i} C_i in the monomial basis of the spectral parameter."""
+    q = [[1]]
+    for i in range(j):
+        a = [0] + q[-1]
+        for r, c in enumerate(q[-1]):
+            a[r] -= (k * (v - 1) - 2 * i * (i + k)) * c
+        if i:
+            for r, c in enumerate(q[-2]):
+                a[r] += i * (v + k + i - 1) * (i + k - 1) * (v - i) * c
+        q.append(a)
+    for i in range(j + 1):
+        b = q[i][:]
+        for r in range(i):
+            t = i - r
+            u = rising(s, t) * comb(i, r) * rising(v + k + r, t)
+            for l, c in enumerate(q[r]):
+                b[l] += u * c
+        yield b
+
+
+def spectral_powers(v, N, d, k, means):
+    """Lambda_d times the functional on 1, x, ..., x^(d-k)."""
+    # At step r the first entry is the value on x^r. The other entries
+    # still carry the initial factors x-lambda_k, ..., x-lambda_{l-1}.
+    a = []
+    for l in range(k, d + 1):
+        lift = prod((v - i) ** 2 - N**2 for i in range(l + 1, d + 1))
+        a.append(
+            rising(k, l - k) ** 2
+            * rising(v + 2, l - 2)
+            * rising(v - d, d - l)
+            * means[l - 2]
+            * lift
+        )
+    while a:
+        yield a[0]
+        a = [l * (l + 2 * v - 1) * x + y for l, (x, y) in enumerate(zip(a, a[1:]), k)]
+
+
+def beta_moments(n, N, K):
+    v, d = n * Q(1, 2), K + 2
+    means = list(angular_means(v, N, d))
+    p = list(spectral_powers(v, N, d, 2, means))
+    L = delta(v, N, d) * rising(v - d, d - 2)
+    return [
+        sum(a * b for a, b in zip(row, p)) / (L * leading(v, 2, i))
+        for i, row in enumerate(profiles(v, 2, 0, K))
+    ]
+
+
+def scaled_block(v, N, k, s, j, means):
+    d = k + s + 2 * j
+    p = list(spectral_powers(v, N, d, k, means))
+    for shift in [0, 2 * v - 2][:s]:
+        p = [b + shift * a for a, b in zip(p, p[1:])]
+    cols = list(profiles(v, k, s, j))
+    return [
+        [
+            (k + s + i + l)
+            * v ** (2 * j - i - l)
+            * sum(x * y * p[r + t] for r, x in enumerate(a) for t, y in enumerate(b))
+            for l, b in enumerate(cols)
+        ]
+        for i, a in enumerate(cols)
+    ]
+
+
+def axial_multiplier(v, m, i):
+    """Polynomial multiplier in (A), with the common factors removed by hand."""
+    f = prod(2 * v + 3 + 2 * r for r in range(i, m))
+    if i < m:
+        f *= (v + 2 * m + 1) * rising(v + m + 2 + i, m - i - 1) ** 2
+        if i:
+            f *= v + 2 * i + 1
+    if i:
+        f *= (
+            comb(m, i) ** 2
+            * rising(Q(1, 2), i)
+            * factorial(i)
+            * 2**i
+            * rising(v + 2, i - 1)
+            * rising(v - m, i) ** 2
+            * (rising(2, m) / rising(2 + 2 * i, m - i)) ** 2
+        )
+    return f
+
+
+def axial_block(v, m, block):
+    """Disjoint lower slots. Identify just the top slot in all summands."""
+    size = 1 + m * (m + 1) // 2
+    A = [[0] * size for _ in range(size)]
+    offset = 0
+    for i in range(m + 1):
+        k, j = 2 + 2 * i, m - i
+        f = axial_multiplier(v, m, i)
+        assert len(f.q) == 1 and len(f.p) == 3 * m
+        slots = list(range(offset, offset + j)) + [size - 1]
+        B = block(k, 0, j)
+        for r, u in enumerate(slots):
+            for t, z in enumerate(slots):
+                A[u][z] += f * B[r][t]
+        offset += j
+    return A
+
+
+def interval_coefficients(A, lo, hi):
+    """Ordinary coefficients after translation or homogeneous substitution."""
+    m = max(len(rat(t).p) for row in A for t in row) - 1
+    assert 0 <= m <= 30
+
+    def expand(f):
+        f = rat(f)
+        assert len(f.q) == 1
+        a = translate(f.p, lo)
+        if lo == hi:
+            return [Q(a[0] if a else 0, f.q[0])]
+        if hi is None:
+            b = list(a) + [0] * (m + 1 - len(a))
+        else:
+            b = [
+                sum(
+                    c * (hi - lo) ** i * comb(m - i, j - i)
+                    for i, c in enumerate(a[: j + 1])
+                )
+                for j in range(m + 1)
+            ]
+        return [Q(c, f.q[0]) for c in b]
+
+    a = [[expand(t) for t in row] for row in A]
+    for i in range(len(a[0][0])):
+        yield [[t[i] for t in row] for row in a]
+
+
+def minimizer(B):
+    """Unit last coordinate. Complete squares, then back-substitute."""
+    A = [row[:] for row in B]
+    j = len(B) - 1
+    for i in range(j):
+        assert A[i][i] > 0
+        for r in range(i + 1, j):
+            f = A[r][i] / A[i][i]
+            for l in range(i + 1, j + 1):
+                A[r][l] -= f * A[i][l]
+    u = [0] * j + [1]
+    for i in reversed(range(j)):
+        u[i] = -sum(x * y for x, y in zip(A[i], u)) / A[i][i]
+    return u
+
+
+def check_cone(A, lo, hi, positive):
+    # One vector for a whole negative interval. On the positive side each
+    # remaining matrix is a sum of squares, in addition to its diagonal margin.
+    eps = Q(1, 10**7)
+    for r, B in enumerate(interval_coefficients(A, lo, hi), 1):
+        assert B == list(map(list, zip(*B)))
+        assert all(row[i] > 0 for i, row in enumerate(B))
+        if not positive and r == 1:
+            u = minimizer(B)
+        for i, row in enumerate(B):
+            row[i] *= 1 - eps if positive else 1 + eps
+        if positive:
+            assert all(z > 0 for z in pivots(B))
+        else:
+            assert sum(x * y * t for x, row in zip(u, B) for y, t in zip(u, row)) < 0
+    return r
+
+
+def higher_axis(h, lo, hi, D, block):
+    """The two coarse comparisons suffice in the 23 higher exceptions."""
+    j = D // 2 - 2
+    for N in range(lo, hi + 1):
+        n = Q(2 * N + h)
+        v = n / 2
+
+        def cost(k, s, l):
+            # Drop the same positive Lambda_D from the three denominators.
+            M = [[Q(evaluate(t.p, N), t.q[0]) for t in row] for row in block(k, s, l)]
+            return list(pivots(M))[-1] / leading(v, k, l) ** 2
+
+        t, V, Z = cost(2, 0, j + 1), cost(3, 1, j), cost(2, 2, j)
+        H = (
+            (Q(2 * (D - 2), D) * projection_factor(n, 3, 1, j)) ** 2
+            * (n + 4)
+            * V
+            / (4 * (n + 2))
+        )
+        assert t < 0 and H > -6 * t and Z > 20 * V > 0
+    return hi - lo + 1
+
+
+def quadrant():
+    """Audit the integral comparison and both shifted quartic numerators."""
+    # Total degree <=24. Pack X^i Y^j as X^(i+25*j) with no collisions.
+    N = 3 + X
+    v = N + (47 + X**25) / 2
+    n = 2 * v
+    means = list(angular_means(v, N, 4))
+
+    # Check the short table for J_k-I_k using homogeneous powers.
+    rows = (
+        ((-Q(1, 3), -Q(1, 3)), (Q(2, 15),)),
+        ((-Q(7, 4), -Q(1, 2), Q(13, 20)), (Q(87, 80), -Q(13, 16)), (Q(369, 2240),)),
+        (
+            (-Q(14, 3), Q(2, 3), 2, -Q(22, 21)),
+            (Q(107, 15), -Q(10, 3), Q(47, 15)),
+            (-Q(44, 21), -Q(28, 9)),
+            (Q(32, 35),),
+        ),
+    )
+    for k, row in enumerate(rows, 2):
+        t = v - Q(k, 2)
+        integral = [Q((-1) ** l * comb(k, l), 2 * l + 1) for l in range(k + 1)]
+        expected = sum(
+            c * N ** (2 * l) * t ** (2 * (k - r - l))
+            for r, poly in enumerate((integral,) + row)
+            for l, c in enumerate(poly)
+        )
+        assert not (2 * means[k - 2] - k * expected)
+
+    # The three entries A, B, C multiplied by Lambda_4.
+    a = means[0] * (v - 3) * (v - 4) * prod((v - i) ** 2 - N**2 for i in (3, 4))
+    b = means[1] * 4 * (v + 2) * (v - 4) * ((v - 4) ** 2 - N**2)
+    c = means[2] * 36 * (v + 2) * (v + 3)
+    free = ((n + 4) * a - 3 * b) ** 2 - 8 * a * c
+    axial = 9 * (n + 3) * (n + 6) * free - 4 * (n - 2) ** 2 * a * c
+    for f, deg in [(free, 22), (axial, 24)]:
+        assert len(f.q) == 1 and f.p[0] > 0 and min(f.p) >= 0
+        assert max(sum(divmod(i, 25)) for i, x in enumerate(f.p) if x) == deg
+    # Positive monomials have nonnegative coefficients in the binomial basis.
+    # At the sixth-order endpoint the same comparison is reversed only
+    # for the axial test. Retain the two narrow bounds in the manuscript.
+    v = Q(26)
+    A, B, C = [x / delta(v, 3, k) for k, x in enumerate(angular_means(v, 3, 4), 2)]
+    assert [A, B, C] == [Q(6905, 6237), Q(340423, 194040), Q(311558, 125685)]
+    B *= 4 * Q(28, 23)
+    C *= 36 * Q(28 * 29, 23 * 22)
+    assert (
+        Q(8342, 1000)
+        < (56 * A - 3 * B) ** 2 / (A * C)
+        < Q(8343, 1000)
+        < 8 + Q(4 * 2500, 9 * 55 * 58)
+    )
+    print("PASS angular expansions and both bivariate quartic numerators")
+
+
+def cones():
+    # Each pair of counts records intervals/blocks and coefficient matrices.
+    counts = [[0] * 6 for _ in range(2)]
+    exceptional = 0
+    for h in range(17, 47):
+        v = X + Q(h, 2)
+        means = list(angular_means(v, X, 8 if h < 25 else 6))
+
+        @lru_cache(None)
+        def block(k, s, j):
+            A = scaled_block(v, X, k, s, j, means)
+            assert all(len(t.q) == 1 for row in A for t in row)
+            return A
+
+        tally = counts[int(h >= 25)]
+        for lo, hi, code in intervals(h):
+            D = abs(code)
+            assert 2 * D < h
+            for s in range(3):
+                for k in range(2, D + 1 - s):
+                    j = (D - k - s) // 2 - int((k, s) == (2, 0))
+                    if j > 0:
+                        tally[0] += 1
+                        tally[1] += check_cone(block(k, s, j), lo, hi, True)
+            m = D // 2 - 1
+            G = axial_block(v, m, block)
+            if code < 0:
+                tally[2] += 1
+                tally[3] += check_cone(G, lo, hi, True)
+                if D > 4:
+                    exceptional += higher_axis(h, lo, hi, D, block)
+            tally[4] += 1
+            tally[5] += check_cone(G if code > 0 else block(2, 0, m), lo, hi, False)
+    assert counts == [[186, 2484, 6, 48, 22, 402], [126, 1722, 17, 89, 59, 770]]
+    assert exceptional == 23
+    print(
+        "PASS strip sums of squares, common negative vectors and 23 axial comparisons"
+    )
+
+
 def translate(p, a):
     out = ()
     for c in reversed(p):
@@ -540,6 +871,7 @@ def translate(p, a):
     return out
 
 
+# Original interval and quadrant certificates, retained independently.
 def positive(p, lo, hi):
     assert p and evaluate(p, lo) > 0, (lo, hi, len(p))
     if hi is not None:
@@ -570,9 +902,56 @@ def sign(f, lo, hi, want):
     positive(tuple(b * want * c for c in f.p), lo, hi)
 
 
+def compare_moments():
+    """Compare all seven cleared bivariate identities, before any strip is fixed."""
+    # Degree in v <= 36 by the moment lemma and derive(). Distinct monomials
+    # v^a (N^2)^b therefore remain distinct at v=X, N=X^19.
+    v, N = X, X**19
+    means = list(angular_means(v, N, 8))
+    for j, row in enumerate(profiles(v, 2, 0, 6)):
+        p = spectral_powers(v, N, j + 2, 2, means)
+        # V_j/(U_{2,j} (v-j-2)_j) is a polynomial up to a numerical factor.
+        factor = (
+            (2 * v - 1)
+            * rising(2 * v, 4)
+            * (v - 1)
+            * (v - j - 3)
+            * (v - 2)
+            / factorial(j + 1)
+        )
+        direct = factor * sum(c * u for c, u in zip(row, p))
+        old = evaluate([evaluate(a, v) for a in TABLE[j]], N**2)
+        assert not (direct - old)
+    print("PASS seven cleared identities in v and N^2")
+
+
+def compare_blocks(n, N, D, ms):
+    """Compare the two matrix constructions identically along one strip."""
+    v = n / 2
+    means = list(angular_means(v, N, D))
+    assert all(not (x - y) for x, y in zip(ms, beta_moments(n, N, D - 2)))
+    entries = 0
+    P = {}
+    for s in range(3):
+        for k in range(2, D + 1 - s):
+            M = matrix(n, ms, D, k, s)
+            j = len(M) - 1
+            d = k + s + 2 * j
+            L = delta(v, N, d) * rising(v - d, d - 2)
+            A = scaled_block(v, N, k, s, j, means)
+            scale = [v ** (j - i) * leading(v, k, i) for i in range(j + 1)]
+            for i, row in enumerate(M):
+                for t, x in enumerate(row):
+                    assert not (A[i][t] - x * L * scale[i] * scale[t])
+                    entries += 1
+            for i, z in enumerate(pivots(M)):
+                P[k, s, i] = z
+    return entries, P
+
+
 def strip():
     """Check the signed thresholds for every order at fixed offsets 17 to 46."""
-    count = pieces = 0
+    count = pieces = compared = 0
     for d in range(17, 47):
         n = 2 * X + d
         entries = list(intervals(d))
@@ -582,12 +961,8 @@ def strip():
         assert all(u[1] + 1 == v[0] for u, v in zip(entries, entries[1:]))
         D = max(abs(r[2]) for r in entries)
         ms = moments(n, X, D - 2)
-        P = {
-            (k, s, j): p
-            for s in range(3)
-            for k in range(2, D + 1 - s)
-            for j, p in enumerate(pivots(matrix(n, ms, D, k, s)))
-        }
+        length, P = compare_blocks(n, X, D, ms)
+        compared += length
         S = {}
         for lo, hi, code in entries:
             D = abs(code)
@@ -602,7 +977,8 @@ def strip():
             if code < 0:
                 for p in other_types(n, D, P):
                     sign(p, lo, hi, 1)
-    assert pieces == 81 and count == 1245
+    assert pieces == 81 and count == 1245 and compared == 1472
+    print("PASS matrix identities on all strips, entries", compared)
     print("PASS infinite order strips, pivot signs", count)
 
 
@@ -631,6 +1007,47 @@ def tail():
     print("PASS bivariate tail N>=3, n>=2N+47")
 
 
+def square_controls():
+    """Check the axial rescalings and square completion over Q(n)."""
+    n = X
+    v = n / 2
+    for m in (1, 2, 3):
+        den = (
+            prod(2 * v + 3 + 2 * r for r in range(m))
+            * rising(v + m + 2, m - 1) ** 2
+            * (v + 2 * m + 1)
+        )
+        for i in range(m + 1):
+            ratio = leading(v, 2, m) / leading(v, 2 + 2 * i, m - i)
+            assert not (
+                axial_multiplier(v, m, i)
+                - den * weight(n, m, i) / weight(n, m, 0) * ratio**2
+            )
+        D = 2 * m + 2
+        r = 2 / (n * (n - 3))
+        assert not (-(n + 1) - (1 + r) * (n - 1) + r * (n**3 - 3 * n**2 + n - 1))
+        # Divide out the two unknown positive pivots V and Z in (S).
+        a = n * (n - 3) * (n + 2) / (3 * (n - 2) * (n - 1) * (n + 1))
+        p = projection_factor(n, 3, 1, m - 1)
+        q = projection_factor(n, 2, 2, m - 1)
+        f = 2 * (D - 2) * (n + D) / ((D * D - 2) * n - D * D)
+        e = Q(2 * (D - 2), D)
+        B = (e * p) ** 2 * (n + 4) / (8 * (n + 1)) / a
+        C = (f * q) ** 2 * (n + 2) / (2 * (n - 2) * (n + 1) ** 2) / a
+        H = (e * p) ** 2 * (n + 4) / (4 * (n + 2))
+        assert not ((1 + r) ** 2 * H / B - 2 * (n - 2) * (n - 1) / (3 * n * (n - 3)))
+        assert not (
+            C / (r**2 * H)
+            - Q(6, D**2)
+            * n
+            * (n - 3)
+            * (n + 2)
+            * (n + D) ** 2
+            / ((n - D) ** 2 * (n - 1) * (n + 1) * (n + 4))
+        )
+    print("PASS axial multipliers and constrained squares over Q(n)")
+
+
 def angular_controls():
     # Integrate the five test fields of Section 5 directly over latitude.
     n = X
@@ -648,7 +1065,9 @@ def angular_controls():
         # f is quadratic or lower in x=cos^2.
         a, b, c = f(0), f(1), f(-1)
         return (
-            a * mon(i) + (b - c) * Q(1, 2) * mon(i, 1) + ((b + c) * Q(1, 2) - a) * mon(i, 2)
+            a * mon(i)
+            + (b - c) * Q(1, 2) * mon(i, 1)
+            + ((b + c) * Q(1, 2) - a) * mon(i, 2)
         )
 
     def g(x):
@@ -676,7 +1095,8 @@ def angular_controls():
         c = mon(m + 1)
         assert not (-2 * avg(m + 1, lambda x: 2 * x - 1 + M * x / D) - e * c)
         assert not (
-            avg(m, lambda x: x + K * x / 2 + 1 / q + K * B * g(x) / 2) + m * (n + 1) * c / H
+            avg(m, lambda x: x + K * x / 2 + 1 / q + K * B * g(x) / 2)
+            + m * (n + 1) * c / H
         )
         assert not (avg(m + 1, lambda x: 4 * x - 2 + 2 * M * x / D) + e * c)
         v3 = avg(
@@ -770,9 +1190,12 @@ def ambient_control(n, N):
             sum(x * pow_rows[k][l] for k, x in enumerate(pol[r]) if k >= l)
             for l in range(r + 1)
         ]
-    target = moments(n, N, 6)
+    target = beta_moments(n, N, 6)
+    assert target == moments(n, N, 6)
     for j in range(7):
-        mu = [Q(rising(v + 2, j + i), rising(v - 2 - j - i, j + i)) for i in range(N + 1)]
+        mu = [
+            Q(rising(v + 2, j + i), rising(v - 2 - j - i, j + i)) for i in range(N + 1)
+        ]
 
         def avg(row):
             return sum(x * y for x, y in zip(row, mu))
@@ -794,6 +1217,7 @@ def ambient_control(n, N):
 def controls():
     projection_controls()
     angular_controls()
+    square_controls()
     for n, N in ((27, 3), (52, 3), (34, 6), (41, 11), (53, 18)):
         ambient_control(n, N)
     # Negative control. Projecting A onto the first coordinate before
@@ -806,7 +1230,9 @@ def controls():
         + (n + 2) * x * x / (n - 2)
         + 3 * (n * n - 4) * (n * n - 16) * x / (64 * (n - 1))
     )
-    assert collapsed != moments(n, 3, 0)[0] * Q(3, 2) * rising(v - 2, 2) * rising(v + 1, 2)
+    assert collapsed != moments(n, 3, 0)[0] * Q(3, 2) * rising(v - 2, 2) * rising(
+        v + 1, 2
+    )
     n = Q(52)
     ms = moments(n, 3, 2)
     P = {
@@ -834,8 +1260,10 @@ def controls():
 
 
 if __name__ == "__main__":
+    quadrant()
+    cones()
     TABLE = derive()
-    print("PASS moment polynomials 0..6")
+    compare_moments()
     controls()
     tail()
     strip()
