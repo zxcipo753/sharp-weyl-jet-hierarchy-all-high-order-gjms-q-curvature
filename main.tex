@@ -215,10 +215,18 @@ of the Pohozaev form through all degrees below \(a\) and locates
 the onset of indefiniteness. We use their ideas of a round metric
 Hessian and a reduction by angular harmonics. For our question one
 needs the first degree of failure in each dimension, then the sign
-after imposing a restriction on that degree alone. The arguments
-below derive the Hessian, projections, signs, local identities and
-existence estimates independently. None of the recent preprints is
-used as a premise.
+after imposing a restriction on that degree alone. The angular transfer and moment recurrence below follow the framework of
+Gong, Kim and Wei~\cite[Lemma~4.3, Propositions~4.4 and~4.6, Appendix~B]{GKWamb}.
+The finite-difference operator and telescoping argument are those of
+\cite[Lemma~6.4 and Theorem~6.5]{GKWnon}. We rederive them and give degree
+bounds for an interpolation certificate. The sixth-order radial construction
+from dimension~$52$ was already observed in \cite[Remark~1.5(7)]{GKWlow}.
+Our fourth-order paper~\cite[\S\S4--8]{WP} uses first contact at a global
+maximum, truncation and transverse metric terms. Here we determine the first
+failing degree for each admissible pair of higher order, test axial invariance
+modulo gauge, and use translation and dilation to distinguish the power from
+the surviving jet. We include the proofs of these reductions and the existence
+estimates; none of the recent preprints is used as a premise.
 
 To see the restriction, consider maxima \(x_i\to x_*\) at which the
 order-\(\ell\) jet survives. At distances \(O(\mu_i)\) from \(x_*\)
@@ -281,9 +289,9 @@ point has zero \(H^N\) capacity). By the round eigenvalues the operator
 \[
  \mathcal L=(-\Delta)^N-pcU^{p-1}
 \]
-has kernel \(K\) spanned by \(ZU=(x\cdot\partial+a)U\) and \(\partial_j U\). On degree
-\(l\) the eigenvalue is
-\(\Gamma(v+l+N)/\Gamma(v+l-N)\). Thus the ratio of the spherical eigenvalue at degree
+has kernel \(K\) spanned by \(ZU=(x\cdot\partial+a)U\) and \(\partial_j U\). On scalar harmonics of degree
+\(l\), the eigenvalue of \(P_{g_c}\) is
+\(\Gamma(v+l+N)/\Gamma(v+l-N)\); for the linearization subtract \(pc\). Thus the ratio of the spherical eigenvalue at degree
 one to that at zero is \(p\), and the eigenvalues are strictly increasing. On the energy
 orthogonal complement the inverse to the dual complement is bounded, including on the
 constant spherical mode.
@@ -748,7 +756,7 @@ with \(A>0\), fixing the last coefficient \(t_0\) gives the minimizer
 \(-A^{-1}b\,t_0\) and cost \((c_0-b^t A^{-1}b)t_0^2\).
 Dividing \(c_s\alpha_s^2\) by the squared angular norm gives \eqref{eq:15}.
 
-For a common moment calculation use
+For a common moment calculation (following \cite[Proposition~4.6 and Appendix~B.1]{GKWamb}) use
 \[
  \partial_z A_k=A_{k+1}\partial_z,\quad
  \partial_z^*\partial_z=A_k-k(k+n-1),\quad
@@ -885,7 +893,7 @@ with a TT tensor by pairing \(c_0\) directly. With \(V(u)\) the pairing is
 \[
  \langle c_0,V(u)\rangle-2M\langle b_0,u\rangle/D.
 \]
-With \(S(f)\) it is
+For the scalar tests with \(2\le k\le D-2\) (here only \(k=2\)), \(D^2>\kappa/p_0\) and the pairing with \(S(f)\) is
 \begin{equation}\label{eq:18}
  \begin{aligned}
  &\langle c_0,S(f)\rangle-\frac{2B}{D}\langle b_0,df\rangle\\
@@ -1095,7 +1103,7 @@ in \(v,N^2\) of degree at most \(j+2\) in \(N^2\) and total degree
 at most \(4j+12\) in \(v,N\).
 \end{lemma}
 \begin{proof}
-On polynomials of degree at most \(j+1\) the map
+On polynomials of degree at most \(j+1\) the map (cf.~\cite[Lemma~6.4 and Theorem~6.5]{GKWnon})
 \[
  T_X f=((k+1)^2-X)f(k+1)-(k+v)(k-v+j+3)f(k)
 \]
@@ -1509,6 +1517,8 @@ in~\eqref{eq:22} there gives convergence also through order \(2N\). Translation 
 \(O(R^{-2N})\) and the limit is the flat quadratic flux of \(F\) in~\eqref{eq:22}, i.e.
 one half of the commutator integral in~\eqref{eq:28} at unit scale.
 
+In this paragraph use the quadratic identity \eqref{eq:28} with \(c=0\), and write
+\(I_X^{\mathrm{lin}}\) for its left-hand integral before doubling.
 To evaluate it, the cutoff can be shrunk within the punctured ball without changing the
 flux, by applying \eqref{eq:28} to a difference of cutoffs. The regular part alone gives
 zero, and the singular part alone gives zero by scaling (a constant flux proportional to
@@ -1516,7 +1526,7 @@ the radius raised to the power \(-2a\)). In the mixed part replacing \(H\) by \(
 at cutoff radius \(r\) by the derivative counts in~\eqref{eq:28}.
 
 For the remaining mixed part, smooth the fundamental solution inside the region where the
-cutoff is one, leaving its outer values unchanged. In the original integral the constant
+cutoff is one, leaving its outer values unchanged. In the quadratic integral \(I_Z^{\mathrm{lin}}\) the constant
 contributes \(a H(0)\int P_0(2^a|z|^{-2a})=a H(0)2^a/c_*\), with that integral
 understood via the smoothing. The flux in~\eqref{eq:28} is unchanged on its support. We
 obtain
@@ -1697,7 +1707,7 @@ For \(\sigma>0\) use the fixed background logarithm \(T_D\) near zero. For \(\si
 \]
 The selected fixed polynomial is independent of \(t\), invariant under the group, and
 belongs to \(J_{L+2}\). Its linear Weyl tensor is nonzero by Section~\ref{sec:2}. Cut
-off the fixed logarithm smoothly in the Euclidean ball.
+off the fixed logarithm smoothly and radially about zero in the Euclidean ball.
 
 Put \(x_i=(1/i,0)\), \(\rho_i=1/(100 i^2)\), \(\lambda_i=e^{-i^2}\), and take
 \(\eta_i=1\) or \(e^{-i}\) as in Section~\ref{sec:1}. For any sequence of parameters
@@ -1778,8 +1788,9 @@ integrability at degree \(D+1\) does not affect the leading form.
 
 Work on the closed sphere with the family just constructed. Let \(B_i,Z_{i,j}\) be
 rescalings by \(\lambda_i^{-a}\) of \(U\) and of \(ZU,\partial_j U\), cut off smoothly
-at a fixed fraction of \(\rho_i\), with the same nonnegative cutoff equal to one near
-\(x_i\) and supported within~\eqref{eq:31}.
+using for every test and the bubble the same fixed nonnegative radial profile
+\(\xi((x-x_i)/\rho_i)\) with \(\xi=1\) on \(B_{1/4}\) and support in \(B_{1/2}\)
+within~\eqref{eq:31}.
 
 Use the closed subspace of invariant \(H^N\) functions. The only invariant Jacobi tests
 are dilation and \(t\)-translation. Use the coercive metric form for orthogonality to
@@ -1865,8 +1876,7 @@ nonlinear part use \(|Z_{i,X}|\le C B_i\) with the same cutoff. For \(s\ge0\),
 \]
 by splitting at \(|t|=s/2\). This gives \(o(b_i^2)\) also for \(p<2\).
 
-For the pure bubble residual extend the scaled metric logarithm by a cutoff at a
-slightly larger fraction of \(R_i\) and use the full flat bubble and Jacobi field. The
+For the pure bubble residual extend the scaled metric logarithm by a radial cutoff equal to one on \(B_{1/2}\) and supported in \(B_{3/4}\) in units of \(R_i\) and use the full flat bubble and Jacobi field. The
 error is \(O(R_i^{-2a})\), since all terms on the annulus have the decay of two bubbles
 and total derivative order \(2N\), or decay as \(U^{p+1}\), and the exterior flat
 residual is zero.

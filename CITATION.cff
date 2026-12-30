@@ -2,7 +2,7 @@ cff-version: "1.2.0"
 message: "Please cite the accompanying preprint when using the results or the verification program."
 type: software
 title: "Sharp Weyl Derivative Bounds and Realizing Metrics for All High-Order Constant Q-Curvature Equations"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-30"
 authors:
   - family-names: Peng
